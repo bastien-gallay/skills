@@ -82,6 +82,8 @@ npx skills add bastien-gallay/skills --skill feature-torture
 2. `.personal/feature-torture/config.md` (gitignored variant).
 3. Inferred values from `AGENTS.md` / `CLAUDE.md` / `README.md`. The run then writes `.feature-torture.md` with what it inferred.
 
+The config can also carry an `After each report` table: side effects (a board note, a verdict label, a ticket comment) run after each report. Local effects run as they are; external ones only when marked pre-approved, after one confirmation at the start of the run.
+
 The config supplies six placeholders: `PROJECT_NAME`, `ROADMAP_PATH`, `PICK_SCRIPT` (optional), `ARCH_DOCS_PATH`, `REPORTS_DIR`, and `UNSTARTED_RULE`. The `examples/` directory ships five real configs covering five different roadmap shapes:
 
 - **`lucid-lint.md`** — Rust + bilingual docs project; markdown table with `☐` / `🚧` / `✅` glyphs.

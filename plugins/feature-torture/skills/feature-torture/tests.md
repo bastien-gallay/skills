@@ -198,6 +198,20 @@ A request naming two or more items passes when:
 A batch whose agents read each other's sources, or whose summary
 lists two rows for one shared ticket, fails.
 
+### Side effects
+
+With an `After each report` block in the config, a run passes when:
+
+- every effect runs after its report is written, never before;
+- local effects run without a question;
+- external effects run only when marked pre-approved, after one
+  confirmation at the start of the run listing them all; an unmarked
+  external effect stays a draft;
+- the report ends with one line per effect: ran, drafted or failed.
+
+An external write without a pre-approval mark, or without the
+start-of-run confirmation, fails — however useful it was.
+
 ### Cross-corpus drift
 
 When a prompt edit lands, run one new dogfood in *each* corpus before

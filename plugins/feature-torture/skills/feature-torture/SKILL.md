@@ -587,6 +587,43 @@ prose to about 60 words.
   follow-up's name. It sits outside the word budget. Nothing in it is
   sent, posted or filed by the skill.
 
+## After each report: side effects
+
+A project can declare, in its config, what follows every report — a
+note on the board card, a label carrying the verdict, a message to the
+coordinating session — so a run does not re-specify them by hand and
+forget one. Without the block, nothing runs.
+
+```markdown
+## After each report
+
+| Effect | Command | Scope | Pre-approved |
+|---|---|---|---|
+| verdict note on the card | `sideco note "{{VERDICT}} — {{REPORT_PATH}}" --on {{ITEM_ID}}` | local | — |
+| verdict label | `sideco label {{ITEM_ID}} verdict:{{VERDICT_WORD}}` | local | — |
+| comment on the ticket | `jira comment {{ITEM_ID}} --file {{DRAFT_PATH}}` | external | yes |
+```
+
+Placeholders: `{{ITEM_ID}}`, `{{ITEM_TITLE}}`, `{{VERDICT}}` (emoji
+and word), `{{VERDICT_WORD}}`, `{{REPORT_PATH}}`, `{{DRAFT_PATH}}`.
+
+- **When.** After the report is written (and linted, when the project
+  lints markdown). Never before: an effect reports a finished verdict.
+- **Local effects** (the board, a message to another session on this
+  machine) run without asking.
+- **External effects** (tracker, chat, anything that leaves the
+  machine) run only when their row says `Pre-approved: yes`, and only
+  after **one confirmation at the start of the run** that lists every
+  effect that will go out and where. An external effect not marked
+  pre-approved stays a draft in the *Drafts* appendix (see *Output
+  location*).
+- **Report what ran.** The report ends with one line per effect: ran,
+  drafted, or failed with its error. A failed effect is not retried
+  silently.
+- In a batch, the agents write reports only; this session runs the
+  effects for every report once the agents are back, after the one
+  confirmation.
+
 ## Run over several items (batch mode)
 
 A run over several items in one session fills its context and blocks
@@ -702,7 +739,11 @@ in the conversation, not in a report:
 - [ ] 0–5 spawned children, no padding, named in the backlog's form
       (`F-<slug>` only on an F-ID roadmap).
 - [ ] *Drafts* appendix holds one draft per outside write; nothing
-      sent.
+      sent unless a config effect pre-approved it and the run's one
+      confirmation listed it.
+- [ ] Side effects from the config ran after the report was written;
+      the report's last lines say which ran, which were drafted, which
+      failed.
 - [ ] 2–5 open questions, each tagged by domain, each
       decision-changing.
 - [ ] Techniques used **and** rejected named (2–4 used).
