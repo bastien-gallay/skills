@@ -433,7 +433,10 @@ stays.
      and mark the action `⚠️ unverified`.
    - **Drafts.** Every row that writes outside the repo (ticket,
      comment, message) gets a draft in the report's *Drafts* appendix
-     (see *Output location*). Drafts are never sent.
+     (see *Output location*). Drafts are never sent. A `question`
+     addressed to someone outside the session (a colleague, a
+     maintainer) is an outside write too: its draft is the question
+     ready to send. A question for the user gets no draft.
    - No follow-up at all: one line saying so, no empty table.
 
 2. **TL;DR** — three sentences. Verdict + one decision that matters +

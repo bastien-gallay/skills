@@ -83,7 +83,8 @@ the profile. A *triage* report that drops the refutations fails.
     a Where and an Owner (❓ allowed, marked unverified). An edit
     proposed on a ticket whose owner is someone else fails: it must
     be a `message`. Every outside write has a draft in the *Drafts*
-    appendix. Regression case: a ✂️ split report whose Outcomes says
+    appendix, a `question` to someone outside the session included
+    (none for a question to the user). Regression case: a ✂️ split report whose Outcomes says
     only "split the ticket" fails; each piece needs its own Action.
 18. **Show-me form** (unless the config says prose). A visual sits
     within the first screen, under the verdict line; every visual

@@ -6,6 +6,8 @@
 
 - **`Source:` lines go under the visuals, not under every table.** Only a visual picked from the *Picking the visual* grid carries a `Source:` line; section tables (TL;DR, Options, Outcomes) cite their sources in their cells. The *Choice* block counts as a table, outside the 60 words of prose allowed between two visuals. Both dogfood reports failed this test on wording the skill could not satisfy.
 
+- **A question for someone else comes with its draft.** An Outcomes row `question` addressed to someone outside the session (a colleague, a maintainer) gets a draft in the *Drafts* appendix, ready to send; a question for the user gets none. The skill did not say, and the dogfood left such a row without one.
+
 ## v0.3.1 — 2026-12-02
 
 ### Fixed
