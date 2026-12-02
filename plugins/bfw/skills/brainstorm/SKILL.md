@@ -464,11 +464,28 @@ to review past sessions:
    - Common adaptations
    - Recurring user preferences
    - **Convergence-technique distribution by problem shape** (grep
-     `^- \*\*Convergence point:\*\*` across the corpus; tally the
-     technique parenthetical by shape)
-   - **Trial techniques** (grep `^- \*\*Trial`): per technique, how
+     the convergence line across the corpus; tally the technique
+     parenthetical by shape)
+   - **Trial techniques** (grep the `Trial` lines): per technique, how
      often it ran, was decisive, added noise. Decide keep / reshape /
      drop.
+
+   **Grep tolerantly, then report what deviated.** Older sessions and
+   sessions in another language wrote the labels differently. Match
+   both spellings and both colon placements:
+
+   ```sh
+   grep -rnE '^- \*\*([Cc]onvergence point|Point de convergence) ?(:\*\*|\*\* ?:)' <dir>
+   grep -rnE '^- \*\*(Trial|Essai) ?[—-]' <dir>
+   ```
+
+   Count every match, then list in a **Non-conforming META lines**
+   block each line that differs from the canonical label of Phase 6
+   (`- **Convergence point:** Step N (technique)`): translated label,
+   space before the colon, colon outside the bold, or no technique in
+   parentheses. One row per line: file, line as written, what is off.
+   A session with no convergence line at all is listed too, so a
+   missing signal is not read as a zero.
 4. Propose updates to default recipes or facilitator behavior.
 5. Save findings to memory for future sessions.
 

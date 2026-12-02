@@ -23,6 +23,13 @@
   the bold, and lets only the values be translated. Two sessions had
   written `Point de convergence :` and `Convergence point** :`, which
   the retrospective grep could not see.
+- **Retrospective mode reads old and translated META lines, and says
+  which ones deviate.** The grep accepts both spellings and both colon
+  placements; every line that is not canonical (translated label,
+  misplaced colon, no technique in parentheses) and every session
+  without a convergence line is listed in a *Non-conforming META
+  lines* block, so a missing signal is not counted as a zero.
+
 - README and CLAUDE.md now give the right technique count, and list
   Pre-mortem and Atom Inventory among the adaptive techniques.
 
