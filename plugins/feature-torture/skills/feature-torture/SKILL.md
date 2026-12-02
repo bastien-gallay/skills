@@ -365,9 +365,15 @@ Use these. In this order. No additions to the *required* list.
    cannot: ✂️ **split** cuts the entry into several features; 📐
    **reshape** keeps one feature and redraws its slice.
 
-   One paragraph for 👍 / 📐 / ⏸ / ✂️. Three paragraphs for 👎 (what
-   is wrong / what would have to change / what to do instead). One
-   paragraph + the blocking probe for 🤷.
+   Under the heading, in the default *show-me* style (see *Report
+   style*): **a bold verb** leading the verdict in one line, then one
+   visual picked from what the content says, a `Source:` line under
+   it (file:line, commit, date read), and one sentence on what the
+   visual cannot say. For 👎, the three parts (what is wrong / what
+   would have to change / what to do instead) as three lines. For 🤷,
+   the blocking probe on its own line. In the *prose* style: one
+   paragraph for 👍 / 📐 / ⏸ / ✂️, three for 👎, one + the probe
+   for 🤷.
 
    **Outcomes**, right under that paragraph: what the verdict means in
    the tracker, one row per follow-up — every spawned child, every
@@ -454,8 +460,8 @@ Use these. In this order. No additions to the *required* list.
 
 Add **only if they earn their space**. Default: skip.
 
-- **One Mermaid diagram** — exactly one, only if it answers a question
-  the prose can't. Allowed shapes:
+- **One more Mermaid diagram** — beyond the visual under the verdict,
+  exactly one, only if it answers a question the rest can't. Allowed shapes:
   - **quadrant** for impact/effort prioritisation (single shared
     meaning per axis — no mixing).
   - **sequenceDiagram** for one user invocation flow.
@@ -467,13 +473,54 @@ Add **only if they earn their space**. Default: skip.
   Consequences already encode the next concrete step.
 - **Analogues table** — only families that produced findings; ≤ 5 rows.
 
+## Report style
+
+**Show-me is the default.** A report is read for its verdict, its
+mechanism and the numbers that carry them; set in paragraphs, they
+make the reader read everything. So each section takes the form its
+content calls for (the `show-me` grammar, same repository,
+`plugins/show-me`). The sections, their names and their order do not
+change; only their form does. A project that wants paragraphs sets
+`Report style: prose` in its config.
+
+| Section | Show-me form |
+|---|---|
+| Verdict | one line led by a bold verb, then the visual, its source, what it cannot say |
+| TL;DR | table: verdict, decision that matters, risk |
+| Make me dream | ≤ 3 lines |
+| Job to be done | one table row: who, when, outcome, constraint |
+| Adjacency map | table: axis, neighbour, effect |
+| Roadmap placement | table of measures with sources, then later / earlier / reco bullets; a computation as a `text` block |
+| ADR current state | table: item, state (status marker first), source |
+| Choice | `✅` reason, then `✗ <label>` and a one-line refutation for each challenger |
+| Spec stub | one table row: scope, inputs, outputs, edges, tests |
+| Open questions | `❓` first; a hypothesis as `⚠️ H: … → verify: …` |
+| Unverified claim | `⚠️` where the claim sits, not in a footer |
+
+**Picking the visual** under the verdict:
+
+| The report says | Visual |
+|---|---|
+| a decision rule or a branching mechanism | flowchart, the old path signed `✗`, the new one `+ ✓` |
+| a race or a multi-component process | sequence diagram, before and after |
+| a config or rule change | `diff` block |
+| numbers whose comparison carries the verdict | `xychart-beta`, horizontal when labels are long |
+| slots, a calendar, staging | gantt |
+| options × constraints | matrix with ✓ / ✗, the chosen option marked ⭐ |
+
+Every visual has a `Source:` line under it. Every Mermaid block must
+compile (`mmdc`, when it is installed). Between two visuals, keep the
+prose to about 60 words.
+
 ## Style rules
 
 - **Radical Candor.** Name the weakness. Propose the fix in the same
   sentence. No diplomatic mush.
-- **Length budget.** Target 500–900 words, the *Drafts* appendix
-  not counted. Hard cap 1200. If over,
-  cut from Analogues, SCAMPER, then Perfection Game.
+- **Length budget.** Target 500–900 words of **prose**. Tables,
+  visuals, code blocks and the *Drafts* appendix are not counted;
+  the ~60-word limit between two visuals holds their volume. Hard
+  cap 1200. If over, cut from Analogues, SCAMPER, then Perfection
+  Game.
 - **Density floor.** Aim for one decision or finding per 80 words.
   Reports below that are padded; cut.
 - **Sentences short.** ≤ 20 words. One idea each. Active voice.
@@ -588,7 +635,11 @@ in the conversation, not in a report:
 - [ ] 2–5 open questions, each tagged by domain, each
       decision-changing.
 - [ ] Techniques used **and** rejected named (2–4 used).
-- [ ] Total length 500–900 words (≤ 1200 hard cap).
+- [ ] Total prose 500–900 words (≤ 1200 hard cap); tables, visuals
+      and drafts not counted.
+- [ ] Show-me style (unless the config says prose): a visual within
+      the first screen, a `Source:` line under every visual, prose
+      between two visuals ≤ ~60 words, every Mermaid block compiles.
 - [ ] One decision or finding per ~80 words.
 - [ ] Filename is `<F-id>.md`, no date.
 - [ ] Frontmatter carries `promote_worthy` and `output_type`; the

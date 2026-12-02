@@ -52,8 +52,9 @@ A report passes when it satisfies all of:
     Same-feature restatements fail.
 11. **Open questions: 2 to 5, each domain-tagged**, each
     decision-changing.
-12. **Length 500–900 words** (1200 hard cap). Reports below 400
-    words usually skipped a section; reports over 1200 padded.
+12. **Prose 500–900 words** (1200 hard cap); tables, visuals, code
+    blocks and drafts not counted. Reports below 400 words of prose
+    usually skipped a section; reports over 1200 padded.
 13. **Density ≥ 1 finding per 80 words.** Below that = padded.
 14. **Config file quoted in scratchpad.** When none existed, the
     report says the run was unconfigured and names the
@@ -74,6 +75,12 @@ A report passes when it satisfies all of:
     be a `message`. Every outside write has a draft in the *Drafts*
     appendix. Regression case: a ✂️ split report whose Outcomes says
     only "split the ticket" fails; each piece needs its own Action.
+18. **Show-me form** (unless the config says prose). A visual sits
+    within the first screen, under the verdict line; every visual has
+    a `Source:` line; prose between two visuals stays under ~60
+    words; every Mermaid block compiles with `mmdc`. Fact survival is
+    100 % against a prose version of the same report (the `shape`
+    gate): the form moves facts, it never drops one.
 
 ## Aggregate corpus criteria
 
