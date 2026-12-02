@@ -1,14 +1,14 @@
 # Releasing feature-torture
 
-Maintainer-facing notes on how a release is cut. Mirrors `bfw`'s flow exactly. Not linked from the public README — internal reference.
+Maintainer-facing notes on how a release is cut. Not linked from the public README — internal reference.
 
 ## What a release actually ships
 
 There is no build step in the repo itself. A release is:
 
 1. A bumped `version` in `.claude-plugin/plugin.json`, the only place the version lives (`just check-versions` checks the root marketplace carries none).
-2. A commit on `main` with that change.
-3. An annotated git tag `feature-torture/vX.Y.Z` on that commit.
+2. A commit on `main` with that change, merged through a pull request.
+3. A signed git tag `feature-torture/vX.Y.Z` on the merge commit.
 4. A `CHANGELOG.md` entry describing what changed.
 5. A `feature-torture-vX.Y.Z.skill` bundle attached to the GitHub Release — a zip archive with the `.skill` extension. Built by `just package` (locally or in CI when the tag is pushed).
 
@@ -20,29 +20,45 @@ Users pick up the release via:
 
 ## Current process (manual)
 
+`main` takes changes through pull requests only, so the release is cut
+on a branch and tagged after the merge.
+
 ### Prerequisites
 
-- `just` and `jq` on `PATH`.
-- Working tree is clean and on `main`.
-- The CHANGELOG.md "Unreleased" section is renamed to `## vX.Y.Z` for the version you're cutting.
+- `just`, `jq` and `gh` on `PATH`.
+- A branch off an up-to-date `main`, working tree clean.
+- The CHANGELOG.md "Unreleased" section is renamed to `## vX.Y.Z` for
+  the version you're cutting.
 
 ### Steps
 
 ```sh
-# 1. Cut the release locally
-just release 0.2.0
+# 1. On the release branch: bump plugin.json and commit
+#    (just release also creates a tag; delete it, the tag goes on the merge commit)
+just release X.Y.Z
+git tag -d feature-torture/vX.Y.Z
 
-# 2. Push commit + tag
-git push && git push origin feature-torture/vX.Y.Z
+# 2. Push the branch, open the PR, merge it once CI is green
+git push -u origin <branch>
+gh pr create --fill
 
-# 3. Build the .skill artefact
+# 3. After the merge: tag the merge commit and push the tag
+git switch main && git pull
+git tag -s feature-torture/vX.Y.Z -m "Release feature-torture vX.Y.Z"
+git push origin feature-torture/vX.Y.Z
+
+# 4. Build the .skill artefact and create the GitHub Release
 just package
+gh release create feature-torture/vX.Y.Z dist/feature-torture-vX.Y.Z.skill \
+  --title "feature-torture/vX.Y.Z" \
+  --notes-file <changelog section>
 
-# 4. Create the GitHub Release and upload dist/feature-torture-v0.2.0.skill
-gh release create feature-torture/v0.2.0 dist/feature-torture-v0.2.0.skill \
-  --title "feature-torture/v0.2.0" \
-  --notes-from-tag
+# 5. Hub: a separate PR bumps the entry in the root registry.json
+#    (version, updated) and rebuilds the page with `node docs/build.mjs`
 ```
+
+Then reinstall locally with `claude plugin install feature-torture@skills`
+(`/reload-plugins` in open sessions).
 
 ### Failure modes the process protects against
 
