@@ -22,7 +22,15 @@ roadmap conventions.
 
 ## Per-report pass criteria
 
-A report passes when it satisfies all of:
+A report passes when it satisfies all of the criteria below that
+apply to its section profile. Criteria 5, 6, 7 and the ADR part of 8
+apply to the *full* profile only; *decision* needs Options ≥ 2 and
+Choice from 8; *triage* skips 8 and the spec stub. Every other
+criterion applies to every profile.
+
+Criterion 0: **the first line names the profile**, and the verdict,
+*Outcomes*, cross-label refutations and sources are printed whatever
+the profile. A *triage* report that drops the refutations fails.
 
 1. **Verdict is one of the six labels** (👍 / 📐 / ⏸ / ✂️ / 👎 / 🤷)
    and is the *first* heading-level emoji in the file.
@@ -34,8 +42,8 @@ A report passes when it satisfies all of:
    without its word = fail.
 3. **Verdict is not 🤷** unless the report names the single probe
    that would flip it. 🤷 without a probe = fail.
-4. **TL;DR ≤ 3 sentences**, lands the verdict, names one decision +
-   one risk.
+4. **TL;DR lands the verdict**, names one decision + one risk: a
+   table in the show-me style, ≤ 3 sentences in prose.
 5. **Make me dream** present (or explicitly skipped because verdict
    is 👎).
 6. **Adjacency map names ≥ 2 real neighbours**, each with a file path

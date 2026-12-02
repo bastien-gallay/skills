@@ -106,6 +106,8 @@ A typical report has 11 required sections, ~500–900 words, ≥ 1 finding per 8
 10. Open questions (2 to 5, domain-tagged)
 11. Techniques used (2–4 used + the rest rejected)
 
+Which of them a report prints depends on its section profile: *triage* (verdict, Outcomes, TL;DR, children, open questions), *decision* (the default: triage plus options, choice, spec stub and techniques) or *full* (all eleven).
+
 ## Repo layout
 
 ```text

@@ -346,9 +346,34 @@ the ones you considered and rejected (one line each) at the bottom.
   contradictory facts on the same point is a worse outcome than one
   run admitting a gap.
 
+## Section profile
+
+Not every reader needs every section. Pick the profile from who reads
+the report and what they decide with it. The process does not change
+with the profile — every diamond, probe and challenge still runs; only
+what the report prints shrinks.
+
+| Profile | For | Prints |
+|---|---|---|
+| **triage** | a board, a manager, a teammate sorting work | 1 verdict + *Outcomes*, 2 TL;DR, 9 children, 10 open questions |
+| **decision** (default) | whoever owns the call | triage + 7 ADR *Options* and *Choice*, 8 output type with its spec stub, 11 techniques used |
+| **full** | an architecture record | all eleven sections below, the whole ADR included |
+
+- **Choose without asking.** Infer the profile from the request ("for
+  the board" → triage, "write the ADR" → full); otherwise take
+  `Section profile:` from the config; otherwise *decision*.
+- **Say which.** The report's first line under the title names the
+  profile, so a reader knows what was left out on purpose.
+- **Always printed, whatever the profile:** the verdict with its
+  *Outcomes*, the cross-label refutations (in *Choice*, or as two
+  `✗ <label>` lines under the verdict in *triage*), and the sources
+  of every claim.
+
 ## Required output sections
 
-Use these. In this order. No additions to the *required* list.
+Use these. In this order. No additions to the *required* list. The
+section profile decides which of them the report prints; the order
+stays.
 
 1. **Roman thumb verdict** — choose one:
    - 👍 **ship** — proceed as scoped, or with named amendments.
@@ -606,6 +631,9 @@ in the conversation, not in a report:
 
 - [ ] Roman thumb is one of the six labels (not a paragraph defending
       indecision).
+- [ ] Section profile named on the first line; the sections it prints
+      are complete, and the verdict, *Outcomes*, cross-label
+      refutations and sources are there whatever the profile.
 - [ ] Every verdict emoji is printed with its word (`📐 reshape`,
       `✂️ split`): heading, verdict line, derived labels.
 - [ ] **Post-converge cross-label challenge ran.** Refutations of
@@ -618,11 +646,14 @@ in the conversation, not in a report:
       input document) verified, with source and date, or flagged ⚠️.
 - [ ] Start-state check completed (commits, branches, PRs, identifier
       grep) and noted in scratchpad.
-- [ ] TL;DR ≤ 3 sentences and lands the verdict.
-- [ ] "Make me dream" present (skip allowed only if 👎).
-- [ ] Adjacency map cites three real neighbours or says "none".
-- [ ] Roadmap-placement has at least one quantitative comparison.
-- [ ] ADR core complete: Problem / State / Options / Choice / Consequences.
+- [ ] TL;DR lands the verdict (a table in show-me, ≤ 3 sentences in
+      prose).
+- [ ] *full* profile: "Make me dream" present (skip allowed only
+      if 👎), adjacency map cites three real neighbours or says
+      "none", roadmap placement has at least one quantitative
+      comparison, ADR core complete (Problem / State / Options /
+      Choice / Consequences). *decision*: Options and Choice
+      complete.
 - [ ] `output_type` set in the frontmatter (decision-only or
       decision+spec).
 - [ ] *Outcomes* table right under the verdict: every follow-up has
