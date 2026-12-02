@@ -17,7 +17,7 @@
       "plugin": "bfw",
       "install": "/plugin install bfw@skills",
       "status": "stable",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "path": "plugins/bfw"
     },
     {
@@ -41,7 +41,7 @@
       "repository": "https://github.com/bastien-gallay/skills/tree/main/plugins/feature-torture",
       "install": "/plugin install feature-torture@skills",
       "status": "stable",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "path": "plugins/feature-torture"
     },
     {
