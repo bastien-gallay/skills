@@ -8,6 +8,8 @@
 
 - **A question for someone else comes with its draft.** An Outcomes row `question` addressed to someone outside the session (a colleague, a maintainer) gets a draft in the *Drafts* appendix, ready to send; a question for the user gets none. The skill did not say, and the dogfood left such a row without one.
 
+- **Children are named the backlog's way even when the config synthesises F-IDs.** A config line "Synthesise an `F-<slug>`" now names only the tortured item, for its report file; the children it spawns take the form the roadmap or the backlog uses. The daily-ops and rhetorix example configs say so. The dogfood found the config and the 0.3.0 naming rule pulling in opposite directions.
+
 ## v0.3.1 — 2026-12-02
 
 ### Fixed

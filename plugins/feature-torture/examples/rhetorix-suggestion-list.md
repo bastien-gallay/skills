@@ -39,7 +39,8 @@ the maintainer.
 - **Status markers:** none — `evol.md` is a suggestion document. The
   start-state check is the *only* gate.
 - **Feature ID shape:** none. Synthesise an `F-<slug>` from the H3
-  title.
+  title for the report filename only; spawned children keep the
+  document's form, a numbered H3.
 - **Picker rule:** select any numbered H3 under `## 🚀 Feature
   Suggestions` whose title does not appear in the codebase as a
   shipped feature (verified via grep + git log).

@@ -169,7 +169,11 @@ applies unchanged.
    shape of its keys, and what the team does *without* a ticket
    (tooling commits, board cards). `F-<slug>` names are right only
    when the roadmap itself uses F-IDs. Take these from the config
-   when it has them.
+   when it has them. **The backlog's own form wins for children.** A
+   config line "Synthesise an `F-<slug>`" names the tortured item
+   (its report file), never the children it spawns: those take the
+   form the roadmap or the backlog uses (a numbered heading, a bold
+   lead phrase, a tracker title).
 
 Stop after that. The torture is about the feature's *shape*, not its
 implementation.
