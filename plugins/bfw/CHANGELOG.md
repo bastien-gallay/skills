@@ -18,6 +18,11 @@
 
 ### Fixed
 
+- **META labels no longer follow the session's language.** Phase 6
+  now fixes the heading and every bold label in English, colon inside
+  the bold, and lets only the values be translated. Two sessions had
+  written `Point de convergence :` and `Convergence point** :`, which
+  the retrospective grep could not see.
 - README and CLAUDE.md now give the right technique count, and list
   Pre-mortem and Atom Inventory among the adaptive techniques.
 

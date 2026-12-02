@@ -305,6 +305,15 @@ Write one `Trial —` line per technique tagged **trial** in
 `techniques.md`, even when it was skipped, so the corpus shows how often
 its trigger fires.
 
+**The META labels stay in English, whatever the session's language.**
+The heading `## Session Meta-Analysis` and every bold label
+(`**Convergence point:**`, `**Trial — …:**`, …) are written exactly as
+above: same words, same case, the colon inside the bold, no space
+before it. Only the values after the label follow the session's
+language. Retrospective mode greps these labels; a translated label
+(`**Point de convergence :**`) or a moved colon
+(`**Convergence point** :`) drops the session out of the tally.
+
 ---
 
 ## Facilitator Behavior Rules
