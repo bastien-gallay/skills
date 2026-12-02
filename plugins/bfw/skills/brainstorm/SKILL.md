@@ -107,7 +107,7 @@ Based on the consolidated input, classify into one of these shapes:
 | **Binary choice / pre-formed options** | Exactly 2 ideas | 10–12 | PCI on each → Devil's Advocate (after PCI yields a leader) → Binary Comparison |
 | **Decision under constraints** | User mentioned constraints | 15 | Constraint Mapping → Impact/Effort → MoSCoW (skipped on a clear leader) → Action Items |
 | **Schema / lock-in** | Topic mentions schema / frontmatter / manifest / lock-in *and* IDEAS lists 3+ atoms | 25–30 | Atom Inventory → Constraint Mapping → Impact/Effort → Pre-mortem (`day-1-blocker`) |
-| **Naming** | Topic mentions name / naming / rename / identifier / slug (or IDEAS is empty for blank-slate naming) | 15 | Free Association (extended) → Affinity Grouping → PCI on top 3 → Action Items |
+| **Naming** | Topic mentions name / naming / rename / identifier / slug (or IDEAS is empty for blank-slate naming) | 15 | Collision Gates → Free Association (extended) → Affinity Grouping → PCI on top 3 → Action Items |
 
 If the user passed an explicit `DURATION`, honour it. Otherwise apply
 the per-shape override above.
@@ -116,11 +116,18 @@ the per-shape override above.
 ("substitute synonyms," "combine prefixes") generates noise; the
 load-bearing moves are *extend* (Free Association beyond the seed),
 *cluster* (Affinity by metaphor / register), and *contrast* (PCI on
-the top 3 contenders). The recipe ends with a **manual** external-
-verification step: before commit, the user web-searches the chosen
-name for prior-art / trademark collisions. The skill does not run
-that probe itself today (see `F-collision-probe`, gated on
-`F-host-capability-matrix`). *Renaming* (existing name + reasons to
+the top 3 contenders).
+
+**Collision gates come first.** Before any divergence, the recipe
+fixes the registries a name must clear (**Collision Gates** in
+`techniques.md`): by default the web, GitHub and the package
+registries (npm, PyPI, crates.io, Homebrew); trademarks and domains
+only when the user asks for them. Seed names are checked at once, and
+every candidate again before PCI. The facilitator runs the checks
+itself when the host offers web search, otherwise it hands over the
+checklist and waits. A name that hits a gate is struck out, with the
+hit, not debated on taste. Past naming sessions re-diverged three
+times after a late collision. *Renaming* (existing name + reasons to
 change) routes to *Decision under constraints* with the current name
 as a hard constraint, not this shape.
 

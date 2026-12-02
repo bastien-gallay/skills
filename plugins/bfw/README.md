@@ -39,7 +39,7 @@ bfw/
 ├── skills/
 │   └── brainstorm/
 │       ├── SKILL.md             # The main skill prompt — the brain
-│       └── techniques.md        # Technique library (26 techniques, 5 phases)
+│       └── techniques.md        # Technique library (27 techniques, 5 phases)
 ├── README.md                    # This file
 ├── CHANGELOG.md
 ├── CLAUDE.md                    # Orientation for Claude Code sessions
@@ -147,7 +147,7 @@ directory (default: `brainstorm/YYYYMMDD-<slug>.md`).
 | **Binary choice** | Exactly 2 ideas | PCI → Devil's Advocate → Binary Comparison |
 | **Decision under constraints** | Constraints mentioned | Constraint Mapping → Impact/Effort → MoSCoW (skipped on a clear leader) → Action Items |
 | **Schema / lock-in** | Schema, manifest or lock-in topic with 3+ atoms | Atom Inventory → Constraint Mapping → Impact/Effort → Pre-mortem |
-| **Naming** | Name, rename, identifier or slug topic | Free Association (extended) → Affinity Grouping → PCI on top 3 → Action Items |
+| **Naming** | Name, rename, identifier or slug topic | Collision Gates → Free Association (extended) → Affinity Grouping → PCI on top 3 → Action Items |
 
 Recipes can always be overridden with `TECHNIQUES="six-hats,moscow"`.
 Six Hats is opt-in only — request it explicitly via `TECHNIQUES` or
@@ -155,7 +155,7 @@ ask for stress-testing at intake.
 
 ## Technique library
 
-26 techniques across 5 phases. See
+27 techniques across 5 phases. See
 [skills/brainstorm/techniques.md](skills/brainstorm/techniques.md) for
 the full reference.
 
@@ -167,7 +167,8 @@ Random Stimulus, Free Association
 Binary Comparison, Dot Voting
 **Crystallize** — Action Items, Elevator Pitch
 **Adaptive** — Affinity Grouping, Devil's Advocate, Pre-mortem,
-Constraint Mapping, TRIZ Contradiction (trial), Atom Inventory
+Constraint Mapping, TRIZ Contradiction (trial), Atom Inventory,
+Collision Gates
 
 ## Customization
 

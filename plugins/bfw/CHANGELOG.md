@@ -4,6 +4,14 @@
 
 ### Added
 
+- **Naming opens on collision gates.** A new adaptive technique,
+  *Collision Gates*, fixes the registries a name must clear (web,
+  GitHub, npm, PyPI, crates.io, Homebrew by default; trademarks and
+  domains on request), checks the seed names before any divergence and
+  the candidates again before PCI. The facilitator searches itself
+  when the host can, otherwise it hands over a checklist. A name that
+  hits a gate is struck out. It replaces the manual web search the
+  user ran after the session.
 - **Two trial techniques, from a review of BMAD's library:** *Job to
   Be Done* (INTAKE) and *TRIZ Contradiction* (REFLECT signal). The
   META block gains one `Trial —` line per technique tagged **trial**,

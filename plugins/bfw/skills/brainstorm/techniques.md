@@ -367,6 +367,24 @@ use it, how to run it (AI facilitator instructions), and typical duration.
   Candidate | Delivers A? | Delivers B? META `note`: the separation
   used, or "skipped: concept clash".
 
+### Collision Gates
+
+- **Purpose:** Strike out names already taken before anyone grows
+  attached to them.
+- **When:** First step of the *Naming* recipe, before any divergence;
+  again on the candidates kept for PCI.
+- **How:** Agree on the gates with the user. Defaults: a web search,
+  GitHub (repositories and organisations), and the package registries
+  the project could publish to (npm, PyPI, crates.io, Homebrew).
+  Trademarks (INPI, EUIPO, WIPO) and domains are added only on
+  request. Run each check when the host has web search; otherwise give
+  the user the checklist (one line per gate, with the search to run)
+  and wait for the results. A name with an exact or confusable hit in
+  the same field is struck out and the hit recorded.
+- **Duration:** 2-4 min (seed check), 1-2 min per later pass
+- **Output shape:** Table `name | gate | hit (link or "clear") | kept`.
+- **Phase:** Intake — runs *before* Free Association.
+
 ### Atom Inventory
 
 - **Purpose:** Enumerate the discrete atoms of an artefact before
