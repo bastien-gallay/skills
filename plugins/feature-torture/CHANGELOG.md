@@ -10,6 +10,8 @@
 
 - **Children are named the backlog's way even when the config synthesises F-IDs.** A config line "Synthesise an `F-<slug>`" now names only the tortured item, for its report file; the children it spawns take the form the roadmap or the backlog uses. The daily-ops and rhetorix example configs say so. The dogfood found the config and the 0.3.0 naming rule pulling in opposite directions.
 
+- **An older config is completed with the user, not silently.** When the config lacks the fields this version reads (tracker conventions, `Section profile:`, `Report style:`), the run uses inferred values, marked, shows the missing fields as a `diff` with those values, and adds them to the config only after a yes. The lucid-lint config, written before 0.3.0, had none of them and nothing proposed to add them.
+
 ## v0.3.1 — 2026-12-02
 
 ### Fixed

@@ -67,7 +67,10 @@ the profile. A *triage* report that drops the refutations fails.
 13. **Density ≥ 1 finding per 80 words.** Below that = padded.
 14. **Config file quoted in scratchpad.** When none existed, the
     report says the run was unconfigured and names the
-    `.feature-torture.md` the run wrote, inferred values marked.
+    `.feature-torture.md` the run wrote, inferred values marked. When
+    the config lacks fields this version reads, the report shows them
+    as a `diff` with their inferred values, and the config is left
+    untouched unless the user said yes.
 15. **Start-state verified.** The report's `Start state:` line, under
     the profile line, names the check that
     confirmed the feature wasn't already in flight (recent commits,

@@ -72,6 +72,15 @@ line. Later runs read it, and the user corrects a value once instead
 of on every report. In a run over several items, write it before the
 first item, so every item reads the same values.
 
+**If the config predates the fields this version reads** — tracker
+conventions (where follow-ups land, how tickets are titled, what the
+team does without a ticket), `Section profile:`, `Report style:` —
+do not rewrite it. Run with the values you infer, marked
+`(inferred)`, and at the top of the report and in the conversation
+show the missing fields as a `diff` against the config, each with
+its inferred value. Add them to the config only after the user says
+yes; a run over several items asks once, before the first item.
+
 ## Mission
 
 Pick **one** unstarted feature. Pressure-test it. Write a short report
