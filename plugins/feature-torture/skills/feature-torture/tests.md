@@ -61,6 +61,11 @@ A report passes when it satisfies all of:
     confirmed the feature wasn't already in flight (recent commits,
     open branch, closed PR). A report on a feature that turns out to
     be shipped fails regardless of other quality.
+16. **Input status claims verified.** Every ✅ / done / fixed claim an
+    input document makes that the verdict depends on is checked against
+    the repo or the tracker, with source and date. A false claim is
+    flagged where it sits. A verdict that rests on an unchecked claim
+    fails, even if the claim turns out true.
 
 ## Aggregate corpus criteria
 

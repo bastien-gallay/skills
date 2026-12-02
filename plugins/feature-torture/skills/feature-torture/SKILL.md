@@ -186,6 +186,27 @@ If any of those show **shipped or in-flight work**, the row is stale.
 Stop, log a one-liner suggesting the roadmap status flip, and pick
 again.
 
+### Verify the status claims the inputs make
+
+The start-state check covers the feature. The documents you read
+during intake (retro cards, roadmap notes, tickets, a brief) also
+claim things about **neighbouring work**: "✅ fixed", "done",
+"merged", "already in CI". A verdict built on a false one is wrong
+however good the rest of the report.
+
+1. During intake, list every such claim **the verdict depends on**.
+   Skip the ones it does not.
+2. Verify each against an independent source — the default branch
+   (`git log origin/<main> -- <path>`, the file itself), the tracker
+   (ticket status), the CI config — and note the source and the date
+   read in the scratchpad.
+3. A claim that fails is reported **where it sits in the report**
+   (`⚠️ claimed fixed in <doc>; absent from <branch> on <date>`),
+   and in the run summary. Do not quietly build on it, and do not
+   quietly drop it.
+4. A claim you could not check stays a hypothesis: write it as one
+   (`⚠️ unverified: …`), never as a fact.
+
 ## Process — diamonds, not a checklist
 
 Five phases. The middle phase is a **diamond** that loops 1 to 3
@@ -194,7 +215,8 @@ times. Hard features take more diamonds. Simple ones close after one.
 ```text
 Phase 1 — Intake              ≤ 10 min
   Read the feature + linked context. Probe adjacent F-IDs via repo
-  grep. Resolve placeholders from project config.
+  grep. Resolve placeholders from project config. List and verify
+  the status claims the verdict will lean on (see below).
 
 Phase 2 — Choose techniques   ≤ 5 min
   Pick 2–4 from the closed list. Justify each in one sentence.
@@ -474,6 +496,8 @@ Add **only if they earn their space**. Default: skip.
       verdict promoted to 👍, spec stub added and `output_type` updated.
 - [ ] Config read, or `.feature-torture.md` written this run and
       named in the report.
+- [ ] Every status claim the verdict leans on (✅ / done / fixed in an
+      input document) verified, with source and date, or flagged ⚠️.
 - [ ] Start-state check completed (commits, branches, PRs, identifier
       grep) and noted in scratchpad.
 - [ ] TL;DR ≤ 3 sentences and lands the verdict.
