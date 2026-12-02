@@ -72,6 +72,15 @@ line. Later runs read it, and the user corrects a value once instead
 of on every report. In a run over several items, write it before the
 first item, so every item reads the same values.
 
+**If the config predates the fields this version reads** — tracker
+conventions (where follow-ups land, how tickets are titled, what the
+team does without a ticket), `Section profile:`, `Report style:` —
+do not rewrite it. Run with the values you infer, marked
+`(inferred)`, and at the top of the report and in the conversation
+show the missing fields as a `diff` against the config, each with
+its inferred value. Add them to the config only after the user says
+yes; a run over several items asks once, before the first item.
+
 ## Mission
 
 Pick **one** unstarted feature. Pressure-test it. Write a short report
@@ -169,7 +178,11 @@ applies unchanged.
    shape of its keys, and what the team does *without* a ticket
    (tooling commits, board cards). `F-<slug>` names are right only
    when the roadmap itself uses F-IDs. Take these from the config
-   when it has them.
+   when it has them. **The backlog's own form wins for children.** A
+   config line "Synthesise an `F-<slug>`" names the tortured item
+   (its report file), never the children it spawns: those take the
+   form the roadmap or the backlog uses (a numbered heading, a bold
+   lead phrase, a tracker title).
 
 Stop after that. The torture is about the feature's *shape*, not its
 implementation.
@@ -433,7 +446,10 @@ stays.
      and mark the action `⚠️ unverified`.
    - **Drafts.** Every row that writes outside the repo (ticket,
      comment, message) gets a draft in the report's *Drafts* appendix
-     (see *Output location*). Drafts are never sent.
+     (see *Output location*). Drafts are never sent. A `question`
+     addressed to someone outside the session (a colleague, a
+     maintainer) is an outside write too: its draft is the question
+     ready to send. A question for the user gets no draft.
    - No follow-up at all: one line saying so, no empty table.
 
 2. **TL;DR** — three sentences. Verdict + one decision that matters +
@@ -548,12 +564,15 @@ change; only their form does. A project that wants paragraphs sets
 | slots, a calendar, staging | gantt |
 | options × constraints | matrix with ✓ / ✗, the chosen option marked ⭐ |
 
-Every visual has a `Source:` line under it. Every Mermaid block must
+Every visual picked from this grid has a `Source:` line under it.
+Section tables (TL;DR, *Options*, *Outcomes* and the like) carry no
+`Source:` line: they cite their sources in their cells. Every Mermaid block must
 compile: run `mmdc` on it when it is installed. When `mmdc` is missing
 or cannot run (no browser for its renderer, say), write one line under
 the block, `Mermaid not compiled: <reason>`, instead of letting the
 block pass as checked. Between two visuals, keep the prose to about
-60 words.
+60 words. The *Choice* block (`✅` reason, `✗ <label>` lines, `⚠️`
+where a claim sits) counts as a table, not as prose.
 
 ## Style rules
 
@@ -769,7 +788,8 @@ in the conversation, not in a report:
 - [ ] Total prose 500–900 words (≤ 1200 hard cap); tables, visuals
       and drafts not counted.
 - [ ] Show-me style (unless the config says prose): a visual within
-      the first screen, a `Source:` line under every visual, prose
+      the first screen, a `Source:` line under every visual from the
+      grid (section tables cite in their cells), prose
       between two visuals ≤ ~60 words, every Mermaid block compiles
       or carries a `Mermaid not compiled: <reason>` line.
 - [ ] One decision or finding per ~80 words.

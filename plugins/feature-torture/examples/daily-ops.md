@@ -37,6 +37,8 @@ are thin LLM-driven adapters that route through CLI subcommands.
 - **Status markers:** `- [ ]` not started · `- [x]` done · `- [/]`
   in-progress (used by the `whatsnext` action menu).
 - **Feature ID shape:** absent — backlog items are titled with a
-  bold lead phrase. Synthesise an `F-<slug>` from the title.
+  bold lead phrase. Synthesise an `F-<slug>` from the title for the
+  report filename only; spawned children keep the backlog's form, a
+  bold lead phrase.
 - **Picker rule:** select rows matching `- [ ]` under any `## Phase`
   heading.
