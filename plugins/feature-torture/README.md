@@ -15,9 +15,9 @@ A roadmap entry is a *headline*. A sprint plan is a *commitment*. The gap betwee
 Most AI feature-review sessions drift: you ask "what should we do with X?", the model lists pros and cons, and you leave with a longer paragraph but no decision. `feature-torture` treats the AI as a **decision facilitator**, not a participant — it runs a structured diamond-loop process, picks 2–4 techniques from a closed list, and forces the verdict into one of six labels:
 
 - 👍 **ship** — proceed as scoped, or with named amendments
-- ✂️ **reshape** — keep the goal, change the slice
+- 📐 **reshape** — keep the goal, change the slice
 - ⏸ **park** — right idea, wrong cycle
-- 🧬 **split** — entry hides multiple features; spawn children
+- ✂️ **split** — entry hides multiple features; spawn children
 - 👎 **kill** — drop the entry; reasons are load-bearing
 - 🤷 **defer-decision** — only when a single probe would flip everything
 
@@ -72,7 +72,7 @@ npx skills add bastien-gallay/skills --skill feature-torture
 
    The agent reads the config, picks one unstarted feature at random, runs the start-state check, and writes a report to `{{REPORTS_DIR}}/<F-id>.md`.
 
-3. **Read the report.** If the verdict is 👍 or ✂️ with a spec stub, hand the spec to the next pair-programming session. If it's ⏸ / 🧬 / 👎 / 🤷, the report is the deliverable.
+3. **Read the report.** If the verdict is 👍 or 📐 with a spec stub, hand the spec to the next pair-programming session. If it's ⏸ / ✂️ / 👎 / 🤷, the report is the deliverable.
 
 ## Configuration
 

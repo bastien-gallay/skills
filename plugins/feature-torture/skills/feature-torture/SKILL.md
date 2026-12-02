@@ -3,8 +3,8 @@ name: feature-torture
 description: >
   Pressure-test one roadmap feature per session and emit a 500–900-word
   decision report (verdict + ADR + adjacency + spec stub) using a closed
-  technique library and a 6-label verdict palette (👍 ship · ✂️ reshape ·
-  ⏸ park · 🧬 split · 👎 kill · 🤷 defer-decision). Use when the user wants
+  technique library and a 6-label verdict palette (👍 ship · 📐 reshape ·
+  ⏸ park · ✂️ split · 👎 kill · 🤷 defer-decision). Use when the user wants
   to take a feature from "headline on the roadmap" to "ready to scope or
   ready to kill" without doing a sprint plan. Reads project config from
   `.feature-torture.md` at project root or `.personal/feature-torture/config.md`.
@@ -215,12 +215,12 @@ record one-line refutations of each in *Choice*.
 
 | Converged on | Test against | Why |
 |---|---|---|
-| 👍 | ✂️, 🧬 | Catch slice-too-wide and entry-hides-multi-feature. |
-| ✂️ | 👍-with-amendments, 🧬 | Comfortable middle — verify it's residual, not default. |
-| 🧬 | 👍 (one slice fits the whole goal), ✂️ (the split is really one slice + cruft) | Avoid spurious splitting. |
-| ⏸ | ✂️ (thin slice unblocks now), 👎 | Avoid soft-ship escape hatch. |
-| 👎 | ⏸ (right idea, wrong cycle), 🧬 (one slice survives the kill) | Verify kill isn't cycle-mistiming or hidden good slice. |
-| 🤷 | the verdict that any answer to the blocking probe would yield | 🤷 is never the default — name the blocking probe and the conditional verdict pair. |
+| 👍 ship | 📐, ✂️ | Catch slice-too-wide and entry-hides-multi-feature. |
+| 📐 reshape | 👍-with-amendments, ✂️ | Comfortable middle — verify it's residual, not default. |
+| ✂️ split | 👍 (one slice fits the whole goal), 📐 (the split is really one slice + cruft) | Avoid spurious splitting. |
+| ⏸ park | 📐 (thin slice unblocks now), 👎 | Avoid soft-ship escape hatch. |
+| 👎 kill | ⏸ (right idea, wrong cycle), ✂️ (one slice survives the kill) | Verify kill isn't cycle-mistiming or hidden good slice. |
+| 🤷 defer-decision | the verdict that any answer to the blocking probe would yield | 🤷 is never the default — name the blocking probe and the conditional verdict pair. |
 
 If a challenge succeeds (the alternative label genuinely fits better),
 demote/promote and re-write the verdict. If both fail, the original
@@ -228,13 +228,13 @@ verdict stands; record the **one-line refutation** for each of the
 two challengers inside *Choice*.
 
 **Spec-stub repair on promotion.** When a non-👍 verdict promotes to
-👍 (typically ✂️ → 👍-with-amendments), retroactively add the spec
+👍 (typically 📐 → 👍-with-amendments), retroactively add the spec
 stub the report would have written had the verdict been 👍 from the
 start. Output type flips from decision-only to decision+spec; do not
 ship a 👍 with a missing spec stub.
 
 **Tie-breaker.** If two alternatives plausibly fit, route to the
-more conservative call: **🧬 over ✂️** (surfaces hidden multi-feature
+more conservative call: **✂️ over 📐** (surfaces hidden multi-feature
 rather than locking in a slice); **⏸ over 👍** (preserves optionality
 rather than committing prematurely).
 
@@ -292,14 +292,20 @@ Use these. In this order. No additions to the *required* list.
 
 1. **Roman thumb verdict** — choose one:
    - 👍 **ship** — proceed as scoped, or with named amendments.
-   - ✂️ **reshape** — keep the goal, change the slice.
+   - 📐 **reshape** — keep the goal, change the slice.
    - ⏸ **park** — right idea, wrong cycle (state when to revisit).
-   - 🧬 **split** — entry hides multiple features; spawn children.
+   - ✂️ **split** — entry hides multiple features; spawn children.
    - 👎 **kill** — drop the entry; reasons are load-bearing.
    - 🤷 **defer-decision** — open question blocks the call (only when
      a single probe would flip everything; otherwise pick one above).
 
-   One paragraph for 👍 / ✂️ / ⏸ / 🧬. Three paragraphs for 👎 (what
+   **Always print the word with the emoji** — `📐 reshape`, never `📐`
+   alone — in the report heading, the verdict line, and any label or
+   tag derived from the verdict. The word settles what the emoji
+   cannot: ✂️ **split** cuts the entry into several features; 📐
+   **reshape** keeps one feature and redraws its slice.
+
+   One paragraph for 👍 / 📐 / ⏸ / ✂️. Three paragraphs for 👎 (what
    is wrong / what would have to change / what to do instead). One
    paragraph + the blocking probe for 🤷.
 
@@ -335,16 +341,16 @@ Use these. In this order. No additions to the *required* list.
    - **Consequences** — ✅ wins / ⚠️ costs accepted / 🔁 revisit-trigger.
 
 8. **Output type** — declare one:
-   - **Decision-only** — for ⏸ / 👎 / 🤷 / 🧬 / ✂️ when the slice
+   - **Decision-only** — for ⏸ / 👎 / 🤷 / ✂️ / 📐 when the slice
      itself is the question.
-   - **Decision + spec stub** — for 👍 and ✂️ when the slice is
+   - **Decision + spec stub** — for 👍 and 📐 when the slice is
      clear. Add a 5-bullet spec stub: scope, inputs, outputs, edges,
      test shape. *No code*. The next agent or pair-programmer turns
      this into a PR.
 
 9. **Spawned children** — 0 to 5 candidate F-entries. Format:
    `F-<slug-suggestion> — one-line scope`. Empty is valid; **do not
-   pad**. If the verdict is 🧬, this section *is* the verdict.
+   pad**. If the verdict is ✂️, this section *is* the verdict.
 
 10. **Open questions / probes** — 2 to 5 questions that would change
     the choice if answered. Each tagged by domain: `#license`,
@@ -387,7 +393,7 @@ Add **only if they earn their space**. Default: skip.
 - **Match user language.** One language per report. Use **plain
   English** when the request is EN — short sentences, active voice,
   concrete verbs — mirroring the **FALC** discipline used for FR.
-- **Emojis** — allowed as section anchors (👍 ✂️ ⏸ 🧬 👎 🤷 ✅ ⚠️ 🔁
+- **Emojis** — allowed as section anchors (👍 📐 ⏸ ✂️ 👎 🤷 ✅ ⚠️ 🔁
   ❓) and to replace a recurring named entity (👤 user). Forbidden
   as decoration.
 - **Bold** for the load-bearing finding in each section. Use it once
@@ -434,12 +440,14 @@ Add **only if they earn their space**. Default: skip.
   the children are not independent ideas, fold them back into the
   Choice.
 - **🤷 as a soft 👍** — if you'd ship it with caveats, the verdict is
-  ✂️ or 👍 with amendments, not 🤷.
+  📐 or 👍 with amendments, not 🤷.
 
 ## Self-check before you submit
 
 - [ ] Roman thumb is one of the six labels (not a paragraph defending
       indecision).
+- [ ] Every verdict emoji is printed with its word (`📐 reshape`,
+      `✂️ split`): heading, verdict line, derived labels.
 - [ ] **Post-converge cross-label challenge ran.** Refutations of
       the two nearest-neighbour labels recorded in *Choice* (or the
       verdict was demoted/promoted and re-written). If a non-👍

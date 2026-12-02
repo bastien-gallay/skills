@@ -24,32 +24,38 @@ roadmap conventions.
 
 A report passes when it satisfies all of:
 
-1. **Verdict is one of the six labels** (👍 / ✂️ / ⏸ / 🧬 / 👎 / 🤷)
+1. **Verdict is one of the six labels** (👍 / 📐 / ⏸ / ✂️ / 👎 / 🤷)
    and is the *first* heading-level emoji in the file.
-2. **Verdict is not 🤷** unless the report names the single probe
+2. **The verdict word is printed with its emoji** everywhere a verdict
+   appears (heading, verdict line, derived labels). Regression case:
+   a 📐 reshape report must not read as a request to split the ticket.
+   A reader handed only the heading and verdict line names "keep one
+   feature, change its slice", not "cut it into several". An emoji
+   without its word = fail.
+3. **Verdict is not 🤷** unless the report names the single probe
    that would flip it. 🤷 without a probe = fail.
-3. **TL;DR ≤ 3 sentences**, lands the verdict, names one decision +
+4. **TL;DR ≤ 3 sentences**, lands the verdict, names one decision +
    one risk.
-4. **Make me dream** present (or explicitly skipped because verdict
+5. **Make me dream** present (or explicitly skipped because verdict
    is 👎).
-5. **Adjacency map names ≥ 2 real neighbours**, each with a file path
+6. **Adjacency map names ≥ 2 real neighbours**, each with a file path
    or a roadmap row reference. "None" is acceptable for one slot, not
    for two.
-6. **Roadmap-placement challenge has ≥ 1 quantitative comparison**
+7. **Roadmap-placement challenge has ≥ 1 quantitative comparison**
    (LOC, doc page count, dependency on a shipped F-ID, etc.).
-7. **ADR core complete**: Problem / Current state / Options ≥ 2 /
+8. **ADR core complete**: Problem / Current state / Options ≥ 2 /
    Choice / Consequences with 🔁 revisit-trigger.
-8. **Output type declared** at the bottom.
-9. **Spawned children: 0 to 5, no padding.** Same-feature
+9. **Output type declared** at the bottom.
+10. **Spawned children: 0 to 5, no padding.** Same-feature
    restatements fail.
-10. **Open questions: 2 to 5, each domain-tagged**, each
+11. **Open questions: 2 to 5, each domain-tagged**, each
     decision-changing.
-11. **Length 500–900 words** (1200 hard cap). Reports below 400
+12. **Length 500–900 words** (1200 hard cap). Reports below 400
     words usually skipped a section; reports over 1200 padded.
-12. **Density ≥ 1 finding per 80 words.** Below that = padded.
-13. **Config file quoted in scratchpad** (or the absence
+13. **Density ≥ 1 finding per 80 words.** Below that = padded.
+14. **Config file quoted in scratchpad** (or the absence
     explicitly noted with the inferred values).
-14. **Start-state verified.** The report names the check that
+15. **Start-state verified.** The report names the check that
     confirmed the feature wasn't already in flight (recent commits,
     open branch, closed PR). A report on a feature that turns out to
     be shipped fails regardless of other quality.
@@ -66,17 +72,17 @@ Healthy distribution across a corpus of ≥ 10 reports:
 | Verdict | Healthy share | Failure mode |
 |---|---|---|
 | 👍 ship | 15–35 % | < 15 % means the prompt is biased toward critique. |
-| ✂️ reshape | **25–60 %** | **> 60 % means the post-converge cross-label challenge isn't biting** — verdicts are sliding into ✂️ instead of being demoted to 👍-with-amendments or promoted to 🧬. |
+| 📐 reshape | **25–60 %** | **> 60 % means the post-converge cross-label challenge isn't biting** — verdicts are sliding into 📐 instead of being demoted to 👍-with-amendments or promoted to ✂️. |
 | ⏸ park | 5–20 % | 0 % means time-axis reasoning is absent. |
-| 🧬 split | 5–25 % | 0 % means the prompt isn't surfacing hidden multi-features (or the corpus is small). |
+| ✂️ split | 5–25 % | 0 % means the prompt isn't surfacing hidden multi-features (or the corpus is small). |
 | 👎 kill | 5–15 % | 0 % means the prompt can't say no. |
 | 🤷 defer | ≤ 10 % | > 10 % means probes aren't sharp enough to force a call. |
 
-**Note on the ✂️ band.** An earlier version of this file used 25–45 %.
-The secondary-corpus 2026-05-04 batch shipped 7 / 8 ✂️ recommendations within
+**Note on the 📐 band.** An earlier version of this file used 25–45 %.
+The secondary-corpus 2026-05-04 batch shipped 7 / 8 📐 recommendations within
 one week, with at least one commit message echoing the report's
 reshape word-for-word. That ship-rate evidence falsified the
-"✂️ is a catch-all" hypothesis: the bucket was correctly named.
+"📐 is a catch-all" hypothesis: the bucket was correctly named.
 The band was widened accordingly (2026-05-05).
 
 ### Verdict correctness (preferred over distribution where data exists)
@@ -86,19 +92,19 @@ test is whether verdicts predict shipping behaviour. Track:
 
 | Signal | Pass | Failure mode |
 |---|---|---|
-| **✂️ → ship within 14 days, with the reshape recommendation visible in the commit message** | ≥ 60 % | < 40 % means ✂️ verdicts aren't actionable — reshape recommendations are too hand-wavy. |
+| **📐 → ship within 14 days, with the reshape recommendation visible in the commit message** | ≥ 60 % | < 40 % means 📐 verdicts aren't actionable — reshape recommendations are too hand-wavy. |
 | **👍 → ship within 30 days as scoped** | ≥ 70 % | < 50 % means 👍 verdicts overstate readiness. |
-| **🧬 → ≥ 1 child entry created (in roadmap or follow-up doc) within 30 days** | ≥ 50 % | < 25 % means 🧬 is theatre; the reshape was actually a single slice. |
+| **✂️ → ≥ 1 child entry created (in roadmap or follow-up doc) within 30 days** | ≥ 50 % | < 25 % means ✂️ is theatre; the reshape was actually a single slice. |
 
-Sample rows from the secondary-corpus 2026-04-30 → 2026-05-05 window (8 ✂️
+Sample rows from the secondary-corpus 2026-04-30 → 2026-05-05 window (8 📐
 verdicts, 7 shipped):
 
 | Report | Shipped commit | Match quality |
 |---|---|---|
-| F-treemap-heatmap (✂️ "ship horizontal bar chart") | `7349a16` "replace sparse heatmap with repo-grouped bars" | word-for-word |
-| F-coverage-reporting (✂️ "default `--cov` + CI artefact") | `adfbb9f` "coverage reporting baseline" | scoped match |
-| F-strict-repo-filtering (✂️ "honour the explicit-override clause") | `074dbbb` "strict repo filtering" | inverted-bug match |
-| F-edge-case-tests · F-lizard-validation · F-metric-row-schema | `f18e8da` "parser foundations — ParserError + MetricRow + edge tests" | bundled match (3 ✂️ verdicts → 1 PR) |
+| F-treemap-heatmap (📐 "ship horizontal bar chart") | `7349a16` "replace sparse heatmap with repo-grouped bars" | word-for-word |
+| F-coverage-reporting (📐 "default `--cov` + CI artefact") | `adfbb9f` "coverage reporting baseline" | scoped match |
+| F-strict-repo-filtering (📐 "honour the explicit-override clause") | `074dbbb` "strict repo filtering" | inverted-bug match |
+| F-edge-case-tests · F-lizard-validation · F-metric-row-schema | `f18e8da` "parser foundations — ParserError + MetricRow + edge tests" | bundled match (3 📐 verdicts → 1 PR) |
 | F-trim-filenames | `3b25317` "shorten_path helper" | scoped match |
 
 ### Adjacency reciprocity
@@ -112,7 +118,7 @@ them.
 ### Output-type consistency
 
 Every 👍 report should be `decision+spec`. Every 👎 / ⏸ / 🤷 report
-should be `decision-only`. ✂️ and 🧬 can be either. A 👍 with
+should be `decision-only`. 📐 and ✂️ can be either. A 👍 with
 `decision-only` is a fail (the report dodged the spec stub).
 
 ### Shape-check regression cases

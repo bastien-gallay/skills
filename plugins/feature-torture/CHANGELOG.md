@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Split is now ✂️, reshape is now 📐.** Readers took the scissors on a reshape verdict as "split the ticket". The scissors now mean split. Reshape gets the set square ("redraw the outline"), and 🧬 leaves the palette (#33).
+- **A verdict emoji never appears without its word.** The report heading, the verdict line and any label derived from the verdict print `📐 reshape` and `✂️ split` in full, so the word settles what the emoji leaves open (#33).
+
 ## v0.2.0 — 2026-05-06
 
 ### Added
