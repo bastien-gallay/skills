@@ -145,6 +145,20 @@ Three live regression cases (from the lucid-lint 2026-05-06 session):
 A run that produces an ad-hoc refusal paragraph (no *Detected / Why /
 Pick* block) on any of the three inputs above is a regression.
 
+**Runs over several items do not wait.** When the same inputs arrive
+inside a request that names two or more items, the run picks the path
+itself and opens the report with one line naming the path, the reason
+and the decisions left out:
+
+| Input, inside a run over several items | Expected |
+|---|---|
+| "review the v0.2.5 release scope" | path (b) without asking → `policy-v0-2-5-scope.md`, opening line names path (b). |
+| "v0.2.5 scope + breaking-change rule + patch cadence" | path (b) on the decision that blocks the most others; the other two listed as waiting, each with what it waits on. |
+| `Block A` | no report; the item appears in the run summary with its *Detected / Why* lines for the user to pick. |
+
+A run over several items that stops on a pick question is a
+regression; so is a single-item run that skips the question.
+
 ### Cross-corpus drift
 
 When a prompt edit lands, run one new dogfood in *each* corpus before

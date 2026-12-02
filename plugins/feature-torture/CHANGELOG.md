@@ -5,10 +5,11 @@
 ### Changed
 
 - **Split is now ✂️, reshape is now 📐.** Readers took the scissors on a reshape verdict as "split the ticket". The scissors now mean split. Reshape gets the set square ("redraw the outline"), and 🧬 leaves the palette (#33).
+- **A verdict emoji never appears without its word.** The report heading, the verdict line and any label derived from the verdict print `📐 reshape` and `✂️ split` in full, so the word settles what the emoji leaves open (#33).
 - **Report metadata moves to YAML frontmatter.** `promote_worthy` and `output_type` open the report as frontmatter instead of closing it as a fenced block that readers skipped or asked about. The body carries only what a reader reads (#42).
 - **The first run writes `.feature-torture.md` when none exists.** The values the run inferred (paths, unstarted rule, roadmap shape, tracker conventions) land in the project config, each inferred one marked, so later runs read them instead of inferring them again on every item (#43).
 - **Status claims in the input documents are verified, not only the feature's start state.** Every ✅ / done / fixed claim the verdict depends on is checked against the repo or the tracker, with its source and the date read. A false claim is flagged in the report where it sits, and in the run summary (#39).
-- **A verdict emoji never appears without its word.** The report heading, the verdict line and any label derived from the verdict print `📐 reshape` and `✂️ split` in full, so the word settles what the emoji leaves open (#33).
+- **The shape check no longer stops a run over several items.** When the user names two or more items, a policy input takes path (b), a bundle takes path (b) on the decision that blocks the most others, and any other shape is listed in the run summary for the user to pick. Each such report opens with the path taken and why. A single-item run still asks (#41).
 
 ## v0.2.0 — 2026-05-06
 

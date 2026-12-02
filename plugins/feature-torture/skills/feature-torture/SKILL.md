@@ -107,6 +107,22 @@ Pick:
       test-to-verdict shape.
 ```
 
+**In a run over several items, do not wait.** When the user names two
+or more items in one request, a question on one item would block the
+whole series. Pick the path yourself and keep going:
+
+- a **policy** input → path (b);
+- a **bundle** → path (b) on the decision that blocks the most other
+  items; list the other decisions as waiting, each with what it waits
+  on;
+- any other shape (release execution, non-roadmap target) → do not
+  guess a feature: skip the item and list it, with its *Detected* and
+  *Why* lines, in the run summary for the user to pick.
+
+Open each report you wrote this way with one line saying which path
+was taken, why, and which decisions were left out. A run over a single
+item keeps the explicit question above.
+
 **Detection signals** (any one is enough to fire the check):
 
 - input names a block letter, release version, or task ID rather than
@@ -117,7 +133,8 @@ Pick:
 
 **Hard cap on path (b).** One decision per session. If the user picks
 (b) on a *bundle*, refuse the bundle and ask them to name the single
-decision to torture first; the others wait their turn or go to
+decision to torture first (in a run over several items, pick it
+yourself as above); the others wait their turn or go to
 `/brainstorm`. The whole point of FT is to converge a verdict — a
 bundle dilutes that.
 
