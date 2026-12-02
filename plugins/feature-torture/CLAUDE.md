@@ -11,7 +11,7 @@ Guidance for Claude Code (claude.ai/code) when working on this repository.
 - `skills/feature-torture/improvements-queue.md` — open backlog of prompt-edit candidates with triage table.
 - `examples/` — five real config fixtures covering five different roadmap shapes (markdown tables, task lists, FR-prose multi-axis, suggestion-list-no-status).
 
-The skill reads project config from `.feature-torture.md` at the project root, falling back to `.personal/feature-torture/config.md`, falling back to inferring values from `AGENTS.md` / `README.md`.
+The skill reads project config from `.feature-torture.md` at the project root, falling back to `.personal/feature-torture/config.md`, falling back to inferring values from `AGENTS.md` / `README.md`, in which case the run writes `.feature-torture.md` with what it inferred.
 
 ## Distribution model
 

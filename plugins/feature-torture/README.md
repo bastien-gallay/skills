@@ -15,9 +15,9 @@ A roadmap entry is a *headline*. A sprint plan is a *commitment*. The gap betwee
 Most AI feature-review sessions drift: you ask "what should we do with X?", the model lists pros and cons, and you leave with a longer paragraph but no decision. `feature-torture` treats the AI as a **decision facilitator**, not a participant — it runs a structured diamond-loop process, picks 2–4 techniques from a closed list, and forces the verdict into one of six labels:
 
 - 👍 **ship** — proceed as scoped, or with named amendments
-- ✂️ **reshape** — keep the goal, change the slice
+- 📐 **reshape** — keep the goal, change the slice
 - ⏸ **park** — right idea, wrong cycle
-- 🧬 **split** — entry hides multiple features; spawn children
+- ✂️ **split** — entry hides multiple features; spawn children
 - 👎 **kill** — drop the entry; reasons are load-bearing
 - 🤷 **defer-decision** — only when a single probe would flip everything
 
@@ -72,7 +72,7 @@ npx skills add bastien-gallay/skills --skill feature-torture
 
    The agent reads the config, picks one unstarted feature at random, runs the start-state check, and writes a report to `{{REPORTS_DIR}}/<F-id>.md`.
 
-3. **Read the report.** If the verdict is 👍 or ✂️ with a spec stub, hand the spec to the next pair-programming session. If it's ⏸ / 🧬 / 👎 / 🤷, the report is the deliverable.
+3. **Read the report.** If the verdict is 👍 or 📐 with a spec stub, hand the spec to the next pair-programming session. If it's ⏸ / ✂️ / 👎 / 🤷, the report is the deliverable.
 
 ## Configuration
 
@@ -80,7 +80,9 @@ npx skills add bastien-gallay/skills --skill feature-torture
 
 1. `.feature-torture.md` at project root.
 2. `.personal/feature-torture/config.md` (gitignored variant).
-3. Inferred values from `AGENTS.md` / `CLAUDE.md` / `README.md`.
+3. Inferred values from `AGENTS.md` / `CLAUDE.md` / `README.md`. The run then writes `.feature-torture.md` with what it inferred.
+
+The config can also carry an `After each report` table: side effects (a board note, a verdict label, a ticket comment) run after each report. Local effects run as they are; external ones only when marked pre-approved, after one confirmation at the start of the run.
 
 The config supplies six placeholders: `PROJECT_NAME`, `ROADMAP_PATH`, `PICK_SCRIPT` (optional), `ARCH_DOCS_PATH`, `REPORTS_DIR`, and `UNSTARTED_RULE`. The `examples/` directory ships five real configs covering five different roadmap shapes:
 
@@ -94,17 +96,19 @@ The config supplies six placeholders: `PROJECT_NAME`, `ROADMAP_PATH`, `PICK_SCRI
 
 A typical report has 11 required sections, ~500–900 words, ≥ 1 finding per 80 words. The shape is:
 
-1. Roman thumb verdict (one of the 6 labels)
+1. Roman thumb verdict (one of the 6 labels, emoji and word), with the Outcomes table under it (`Follow-up | Action | Where | Owner`)
 2. TL;DR (≤ 3 sentences)
 3. Make me dream (≤ 80 words; skip if 👎)
 4. Job to be done
 5. Adjacency map (3 named neighbours)
 6. Roadmap-placement challenge (with quantitative comparison)
 7. ADR core (Problem / Current state / Options / Choice / Consequences)
-8. Output type (decision-only or decision+spec)
-9. Spawned children (0 to 5)
+8. Output type (decision-only or decision+spec), recorded in the frontmatter
+9. Spawned children (0 to 5, named the way the project's backlog names things)
 10. Open questions (2 to 5, domain-tagged)
 11. Techniques used (2–4 used + the rest rejected)
+
+Which of them a report prints depends on its section profile: *triage* (verdict, Outcomes, TL;DR, children, open questions), *decision* (the default: triage plus options, choice, spec stub and techniques) or *full* (all eleven).
 
 ## Repo layout
 

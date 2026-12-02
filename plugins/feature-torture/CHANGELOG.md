@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.3.0 — 2026-12-02
+
+### Changed
+
+- **Split is now ✂️, reshape is now 📐.** Readers took the scissors on a reshape verdict as "split the ticket". The scissors now mean split. Reshape gets the set square ("redraw the outline"), and 🧬 leaves the palette (#33).
+- **A verdict emoji never appears without its word.** The report heading, the verdict line and any label derived from the verdict print `📐 reshape` and `✂️ split` in full, so the word settles what the emoji leaves open (#33).
+- **Report metadata moves to YAML frontmatter.** `promote_worthy` and `output_type` open the report as frontmatter instead of closing it as a fenced block that readers skipped or asked about. The body carries only what a reader reads (#42).
+- **The first run writes `.feature-torture.md` when none exists.** The values the run inferred (paths, unstarted rule, roadmap shape, tracker conventions) land in the project config, each inferred one marked, so later runs read them instead of inferring them again on every item (#43).
+- **Status claims in the input documents are verified, not only the feature's start state.** Every ✅ / done / fixed claim the verdict depends on is checked against the repo or the tracker, with its source and the date read. A false claim is flagged in the report where it sits, and in the run summary (#39).
+- **The shape check no longer stops a run over several items.** When the user names two or more items, a policy input takes path (b), a bundle takes path (b) on the decision that blocks the most others, and any other shape is listed in the run summary for the user to pick. Each such report opens with the path taken and why. A single-item run still asks (#41).
+- **An Outcomes table sits right under the verdict.** One row per follow-up (`Follow-up | Action | Where | Owner`) says what the verdict means in the tracker: `create`, `close`, `comment`, `relabel`, `keep`, `message`, `no ticket` or `question`. The owner of an existing ticket is read before any action on it, and an action on someone else's ticket becomes a message to them. Every outside write gets a draft in a *Drafts* appendix, outside the word budget, never sent. A run over several items ends with one table of every outcome, grouped by action (#36, #40).
+- **Follow-ups are named the way the project's backlog names them.** The intake reads the tracker's title rule, its keys and what the team does without a ticket. `F-<slug>` names are kept only for a roadmap that uses F-IDs (#34).
+- **Reports are written in the show-me style by default.** The verdict is one line led by a bold verb, then a visual picked from what the content says (flowchart, sequence, diff, chart, gantt or matrix) with its source under it; the other sections move from paragraphs to the tables they carry. The word budget now counts prose only. `Report style: prose` in the config brings paragraphs back (#32).
+- **A report prints the sections its reader needs.** Three section profiles: *triage* (verdict, Outcomes, TL;DR, children, open questions), *decision* (triage plus options, choice, spec stub, techniques; the default) and *full* (every section, the whole ADR included). The profile is inferred from the request or read from the config, never asked, and named on the report's first line. The verdict, its Outcomes, the cross-label refutations and the sources are printed in every profile (#35).
+- **Several items named together run as a batch, one background agent per item.** The run is announced in one line (the user can ask for sequential instead), the config is read or written first, and each agent gets its item, the config, its report path and only the titles of the other items. Agents return their verdict, their Outcomes and what they depend on; this session then merges shared follow-ups, flags contradictions between verdicts and orders dependent items in the run summary (#37).
+- **Side effects after each report are declared once, in the config.** An `After each report` table lists each effect with its command template, its scope (local or external) and whether it is pre-approved. Local effects (board note, verdict label, session message) run after the report is written; external ones run only when pre-approved and after one confirmation at the start of the run, otherwise they stay drafts. The report ends by saying which effects ran, which were drafted and which failed (#38).
+
 ## v0.2.0 — 2026-05-06
 
 ### Added
