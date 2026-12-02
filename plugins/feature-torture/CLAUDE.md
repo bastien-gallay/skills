@@ -30,4 +30,4 @@ Three install channels, mirroring `bfw`:
 
 ## Release flow
 
-`just release X.Y.Z` (after `## vX.Y.Z` header in CHANGELOG.md) → bumps `plugin.json` → commits → tags `feature-torture/vX.Y.Z`. `just package` builds the `.skill` archive into `dist/`. `docs/RELEASING.md` has the full process notes.
+`just release X.Y.Z` on a branch (after `## vX.Y.Z` header in CHANGELOG.md) → bumps `plugin.json` → commits; the pull request merges it into `main`, then the signed tag `feature-torture/vX.Y.Z` goes on the merge commit. `just package` builds the `.skill` archive into `dist/` for the GitHub Release; a separate hub PR bumps `registry.json`. `docs/RELEASING.md` has the full process notes.
