@@ -322,7 +322,7 @@ ones that match your reader.
 | **ADR** (Problem → Options → Choice → Consequences)                    | Closing               | All           | Always. Spine of the report.                                                                                                                 |
 | **Job-to-be-done unpack**                                              | Intake, Stress-test   | All           | Framing feels off. Drill: who, when, instead-of-what.                                                                                        |
 | **Five Whys**                                                          | Intake, Stress-test   | All           | The stated need hides the real one.                                                                                                          |
-| **Adjacency map**                                                      | Intake                | All           | Always. Required output (see below).                                                                                                         |
+| **Adjacency map**                                                      | Intake                | All           | Always run at intake. Printed in *full*; feeds the verdict in the others.                                                                     |
 | **Analogues / Antilogues**                                             | Diverge               | Eng + PM      | Shape exists in other tools. ≤ 5 rows or family blocks.                                                                                      |
 | **SCAMPER**                                                            | Diverge               | Eng           | Surface a near-neighbour shape that might beat the proposal. **Report only the moves that produced a finding** — drop empty cells.           |
 | **Crazy-8s sketch**                                                    | Diverge               | PM + design   | Eight one-line shapes in 8 minutes. Pure ideation.                                                                                           |
@@ -447,7 +447,9 @@ stays.
 4. **Job to be done** — user / trigger / outcome / constraint, one
    line each.
 
-5. **Adjacency map** — three named neighbours with one line each:
+5. **Adjacency map** — printed in the *full* profile; in the others
+   the probe still runs at intake and what it finds feeds the verdict.
+   Three named neighbours with one line each:
    - **Scope-adjacent**: same code path or doc page (which file?).
    - **Priority-adjacent**: competing for the same cycle (which row?).
    - **Dependency-adjacent**: enabler or enabled (which ID?).
