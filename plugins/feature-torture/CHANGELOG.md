@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **`Source:` lines go under the visuals, not under every table.** Only a visual picked from the *Picking the visual* grid carries a `Source:` line; section tables (TL;DR, Options, Outcomes) cite their sources in their cells. The *Choice* block counts as a table, outside the 60 words of prose allowed between two visuals. Both dogfood reports failed this test on wording the skill could not satisfy.
+
 ## v0.3.1 — 2026-12-02
 
 ### Fixed

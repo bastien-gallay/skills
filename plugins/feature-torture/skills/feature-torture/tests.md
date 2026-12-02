@@ -86,9 +86,11 @@ the profile. A *triage* report that drops the refutations fails.
     appendix. Regression case: a ✂️ split report whose Outcomes says
     only "split the ticket" fails; each piece needs its own Action.
 18. **Show-me form** (unless the config says prose). A visual sits
-    within the first screen, under the verdict line; every visual has
-    a `Source:` line; prose between two visuals stays under ~60
-    words; every Mermaid block compiles with `mmdc`, or carries a
+    within the first screen, under the verdict line; every visual
+    from the *Picking the visual* grid has a `Source:` line, section
+    tables cite their sources in their cells; prose between two
+    visuals stays under ~60 words, the *Choice* block counting as a
+    table; every Mermaid block compiles with `mmdc`, or carries a
     `Mermaid not compiled: <reason>` line when `mmdc` is missing or
     cannot run. Fact survival is
     100 % against a prose version of the same report (the `shape`

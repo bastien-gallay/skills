@@ -548,12 +548,15 @@ change; only their form does. A project that wants paragraphs sets
 | slots, a calendar, staging | gantt |
 | options × constraints | matrix with ✓ / ✗, the chosen option marked ⭐ |
 
-Every visual has a `Source:` line under it. Every Mermaid block must
+Every visual picked from this grid has a `Source:` line under it.
+Section tables (TL;DR, *Options*, *Outcomes* and the like) carry no
+`Source:` line: they cite their sources in their cells. Every Mermaid block must
 compile: run `mmdc` on it when it is installed. When `mmdc` is missing
 or cannot run (no browser for its renderer, say), write one line under
 the block, `Mermaid not compiled: <reason>`, instead of letting the
 block pass as checked. Between two visuals, keep the prose to about
-60 words.
+60 words. The *Choice* block (`✅` reason, `✗ <label>` lines, `⚠️`
+where a claim sits) counts as a table, not as prose.
 
 ## Style rules
 
@@ -769,7 +772,8 @@ in the conversation, not in a report:
 - [ ] Total prose 500–900 words (≤ 1200 hard cap); tables, visuals
       and drafts not counted.
 - [ ] Show-me style (unless the config says prose): a visual within
-      the first screen, a `Source:` line under every visual, prose
+      the first screen, a `Source:` line under every visual from the
+      grid (section tables cite in their cells), prose
       between two visuals ≤ ~60 words, every Mermaid block compiles
       or carries a `Mermaid not compiled: <reason>` line.
 - [ ] One decision or finding per ~80 words.
