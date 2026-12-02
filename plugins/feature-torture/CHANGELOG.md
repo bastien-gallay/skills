@@ -8,6 +8,8 @@
 
 - **The report names its start-state check.** A `Start state:` line under the profile line says which checks ran (commits, branches, PRs, identifier grep) and what they showed, a check that could not run marked ⚠️. The skill used to keep it in the scratchpad, so both dogfood reports failed the test that asks the report to name it.
 
+- **A Mermaid block that could not be compiled says so.** When `mmdc` is missing or cannot run (no browser for its renderer), the report writes `Mermaid not compiled: <reason>` under the block instead of passing it as checked. The dogfood hit an `mmdc` installed without the browser it needs.
+
 ## v0.3.0 — 2026-12-02
 
 ### Changed

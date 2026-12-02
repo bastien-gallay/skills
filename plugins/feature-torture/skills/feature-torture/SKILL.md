@@ -547,8 +547,11 @@ change; only their form does. A project that wants paragraphs sets
 | options × constraints | matrix with ✓ / ✗, the chosen option marked ⭐ |
 
 Every visual has a `Source:` line under it. Every Mermaid block must
-compile (`mmdc`, when it is installed). Between two visuals, keep the
-prose to about 60 words.
+compile: run `mmdc` on it when it is installed. When `mmdc` is missing
+or cannot run (no browser for its renderer, say), write one line under
+the block, `Mermaid not compiled: <reason>`, instead of letting the
+block pass as checked. Between two visuals, keep the prose to about
+60 words.
 
 ## Style rules
 
@@ -765,7 +768,8 @@ in the conversation, not in a report:
       and drafts not counted.
 - [ ] Show-me style (unless the config says prose): a visual within
       the first screen, a `Source:` line under every visual, prose
-      between two visuals ≤ ~60 words, every Mermaid block compiles.
+      between two visuals ≤ ~60 words, every Mermaid block compiles
+      or carries a `Mermaid not compiled: <reason>` line.
 - [ ] One decision or finding per ~80 words.
 - [ ] Filename is `<F-id>.md`, no date.
 - [ ] Frontmatter carries `promote_worthy` and `output_type`; the

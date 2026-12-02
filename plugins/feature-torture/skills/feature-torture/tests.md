@@ -88,7 +88,9 @@ the profile. A *triage* report that drops the refutations fails.
 18. **Show-me form** (unless the config says prose). A visual sits
     within the first screen, under the verdict line; every visual has
     a `Source:` line; prose between two visuals stays under ~60
-    words; every Mermaid block compiles with `mmdc`. Fact survival is
+    words; every Mermaid block compiles with `mmdc`, or carries a
+    `Mermaid not compiled: <reason>` line when `mmdc` is missing or
+    cannot run. Fact survival is
     100 % against a prose version of the same report (the `shape`
     gate): the form moves facts, it never drops one.
 
