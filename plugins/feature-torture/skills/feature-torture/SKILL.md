@@ -211,6 +211,18 @@ If any of those show **shipped or in-flight work**, the row is stale.
 Stop, log a one-liner suggesting the roadmap status flip, and pick
 again.
 
+**The report names the check.** Right under the profile line, one
+line says what was run and what it showed:
+`Start state: <checks run> — <result>`, for example:
+
+```text
+Start state: git log, branches, PR search, grep LargeNumberId — nothing since 2026-05-13
+```
+
+A check that could not run (no `gh`, no
+network) is named with ⚠️, not dropped. When an earlier pick was
+rejected as shipped, the line says so too.
+
 ### Verify the status claims the inputs make
 
 The start-state check covers the feature. The documents you read
@@ -365,8 +377,8 @@ what the report prints shrinks.
 - **Say which.** The first line of the body, right under the
   frontmatter and the title, names the profile, so a reader knows
   what was left out on purpose.
-- **Always printed, whatever the profile:** the verdict with its
-  *Outcomes*, the cross-label refutations (in *Choice*, or as two
+- **Always printed, whatever the profile:** the start-state line,
+  the verdict with its *Outcomes*, the cross-label refutations (in *Choice*, or as two
   `✗ <label>` lines under the verdict in *triage*), and the sources
   of every claim.
 
@@ -723,7 +735,8 @@ in the conversation, not in a report:
 - [ ] Every status claim the verdict leans on (✅ / done / fixed in an
       input document) verified, with source and date, or flagged ⚠️.
 - [ ] Start-state check completed (commits, branches, PRs, identifier
-      grep) and noted in scratchpad.
+      grep) and named in the report's `Start state:` line, a check
+      that could not run marked ⚠️.
 - [ ] TL;DR lands the verdict (a table in show-me, ≤ 3 sentences in
       prose).
 - [ ] *full* profile: "Make me dream" present (skip allowed only

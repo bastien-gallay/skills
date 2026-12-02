@@ -68,7 +68,8 @@ the profile. A *triage* report that drops the refutations fails.
 14. **Config file quoted in scratchpad.** When none existed, the
     report says the run was unconfigured and names the
     `.feature-torture.md` the run wrote, inferred values marked.
-15. **Start-state verified.** The report names the check that
+15. **Start-state verified.** The report's `Start state:` line, under
+    the profile line, names the check that
     confirmed the feature wasn't already in flight (recent commits,
     open branch, closed PR). A report on a feature that turns out to
     be shipped fails regardless of other quality.

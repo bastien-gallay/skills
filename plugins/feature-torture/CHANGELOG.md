@@ -6,6 +6,8 @@
 
 - **The profile line has one place.** It is the first line of the body, right under the frontmatter and the title; the skill said "first line under the title" while the frontmatter opens the file, and the tests said "the first line".
 
+- **The report names its start-state check.** A `Start state:` line under the profile line says which checks ran (commits, branches, PRs, identifier grep) and what they showed, a check that could not run marked ⚠️. The skill used to keep it in the scratchpad, so both dogfood reports failed the test that asks the report to name it.
+
 ## v0.3.0 — 2026-12-02
 
 ### Changed
