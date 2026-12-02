@@ -5,6 +5,7 @@
 ### Changed
 
 - **Split is now ✂️, reshape is now 📐.** Readers took the scissors on a reshape verdict as "split the ticket". The scissors now mean split. Reshape gets the set square ("redraw the outline"), and 🧬 leaves the palette (#33).
+- **Report metadata moves to YAML frontmatter.** `promote_worthy` and `output_type` open the report as frontmatter instead of closing it as a fenced block that readers skipped or asked about. The body carries only what a reader reads (#42).
 - **A verdict emoji never appears without its word.** The report heading, the verdict line and any label derived from the verdict print `📐 reshape` and `✂️ split` in full, so the word settles what the emoji leaves open (#33).
 
 ## v0.2.0 — 2026-05-06

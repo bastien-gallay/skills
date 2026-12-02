@@ -45,7 +45,8 @@ A report passes when it satisfies all of:
    (LOC, doc page count, dependency on a shipped F-ID, etc.).
 8. **ADR core complete**: Problem / Current state / Options ≥ 2 /
    Choice / Consequences with 🔁 revisit-trigger.
-9. **Output type declared** at the bottom.
+9. **Frontmatter carries `output_type` and `promote_worthy`**, and the
+   body does not repeat them.
 10. **Spawned children: 0 to 5, no padding.** Same-feature
    restatements fail.
 11. **Open questions: 2 to 5, each domain-tagged**, each

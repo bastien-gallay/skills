@@ -340,7 +340,9 @@ Use these. In this order. No additions to the *required* list.
      constraint above.
    - **Consequences** — ✅ wins / ⚠️ costs accepted / 🔁 revisit-trigger.
 
-8. **Output type** — declare one:
+8. **Output type** — one of the two below, recorded in the
+   frontmatter as `output_type` (see *Output location*), not in the
+   body:
    - **Decision-only** — for ⏸ / 👎 / 🤷 / ✂️ / 📐 when the slice
      itself is the question.
    - **Decision + spec stub** — for 👍 and 📐 when the slice is
@@ -408,12 +410,17 @@ Add **only if they earn their space**. Default: skip.
 
 - No date in the filename. One report per feature (or per policy decision).
 - If re-tortured: append `-v2`, `-v3`.
-- At the very bottom, declare:
+- Open the report with YAML frontmatter. It carries the metadata
+  for tools; the body carries only what a reader reads:
 
-  ```text
-  promote-worthy: yes / no / conditional-on-<one-line-condition>
-  output-type: decision-only / decision+spec
+  ```yaml
+  ---
+  promote_worthy: "yes"  # "no", or "conditional: <one-line condition>"
+  output_type: decision+spec  # or decision-only
+  ---
   ```
+
+  Never repeat these two fields in the body.
 
 ## Hard rules
 
@@ -451,7 +458,7 @@ Add **only if they earn their space**. Default: skip.
 - [ ] **Post-converge cross-label challenge ran.** Refutations of
       the two nearest-neighbour labels recorded in *Choice* (or the
       verdict was demoted/promoted and re-written). If a non-👍
-      verdict promoted to 👍, spec stub added and output-type updated.
+      verdict promoted to 👍, spec stub added and `output_type` updated.
 - [ ] Start-state check completed (commits, branches, PRs, identifier
       grep) and noted in scratchpad.
 - [ ] TL;DR ≤ 3 sentences and lands the verdict.
@@ -459,7 +466,8 @@ Add **only if they earn their space**. Default: skip.
 - [ ] Adjacency map cites three real neighbours or says "none".
 - [ ] Roadmap-placement has at least one quantitative comparison.
 - [ ] ADR core complete: Problem / State / Options / Choice / Consequences.
-- [ ] Output-type declared (decision-only or decision+spec).
+- [ ] `output_type` set in the frontmatter (decision-only or
+      decision+spec).
 - [ ] 0–5 spawned children, no padding.
 - [ ] 2–5 open questions, each tagged by domain, each
       decision-changing.
@@ -467,7 +475,8 @@ Add **only if they earn their space**. Default: skip.
 - [ ] Total length 500–900 words (≤ 1200 hard cap).
 - [ ] One decision or finding per ~80 words.
 - [ ] Filename is `<F-id>.md`, no date.
-- [ ] Bottom block: `promote-worthy:` and `output-type:` declared.
+- [ ] Frontmatter carries `promote_worthy` and `output_type`; the
+      body does not repeat them.
 
 ## Known gaps to flag in your report
 
