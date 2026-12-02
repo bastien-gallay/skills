@@ -145,6 +145,8 @@ bundle dilutes that.
 - *Adjacency map* → re-targeted to **decision-adjacency**: which other
   policies / scope decisions / release rituals does this touch.
 - *Spawned children* → omit. Policy decisions don't spawn F-entries.
+  *Outcomes* stays: a policy still lands somewhere (a doc, a ticket,
+  a message).
 - *Filename* → `policy-<slug>.md`, not `<F-id>.md`.
 - *Start-state check* → replace with a one-line "what's the current
   default behaviour, and where is it documented" probe.
@@ -162,6 +164,12 @@ applies unchanged.
 5. **One adjacency probe** — `git grep` for the feature ID and for the
    most likely code path it would touch. You are looking for already-
    shipped neighbours, not implementing the feature.
+6. **Backlog conventions** — where follow-ups land and how they are
+   named: the tracker's title rule (prefix, domain, wording), the
+   shape of its keys, and what the team does *without* a ticket
+   (tooling commits, board cards). `F-<slug>` names are right only
+   when the roadmap itself uses F-IDs. Take these from the config
+   when it has them.
 
 Stop after that. The torture is about the feature's *shape*, not its
 implementation.
@@ -361,6 +369,29 @@ Use these. In this order. No additions to the *required* list.
    is wrong / what would have to change / what to do instead). One
    paragraph + the blocking probe for 🤷.
 
+   **Outcomes**, right under that paragraph: what the verdict means in
+   the tracker, one row per follow-up — every spawned child, every
+   existing ticket the verdict touches, every question or message it
+   sends. Column names go into the report's language; the Action
+   words stay as written here.
+
+   | Follow-up | Action | Where | Owner |
+   |---|---|---|---|
+   | the item, named in the backlog's own form | one Action below | tracker key, board, commit scope, or person | name, or ❓ |
+
+   - **Action** is one of `create` / `close` / `comment` / `relabel` /
+     `keep` / `message` / `no ticket` / `question`. A ✂️ split is
+     not "split the ticket": say what happens to each piece.
+   - **Owner.** When the tracker is readable, read the reporter and
+     assignee before writing an action on an existing ticket. An
+     action on someone else's ticket becomes a `message` to its owner,
+     not an edit. When the tracker is not readable, write ❓ as owner
+     and mark the action `⚠️ unverified`.
+   - **Drafts.** Every row that writes outside the repo (ticket,
+     comment, message) gets a draft in the report's *Drafts* appendix
+     (see *Output location*). Drafts are never sent.
+   - No follow-up at all: one line saying so, no empty table.
+
 2. **TL;DR** — three sentences. Verdict + one decision that matters +
    one risk that could bite.
 
@@ -402,9 +433,13 @@ Use these. In this order. No additions to the *required* list.
      test shape. *No code*. The next agent or pair-programmer turns
      this into a PR.
 
-9. **Spawned children** — 0 to 5 candidate F-entries. Format:
-   `F-<slug-suggestion> — one-line scope`. Empty is valid; **do not
-   pad**. If the verdict is ✂️, this section *is* the verdict.
+9. **Spawned children** — 0 to 5 candidate entries, each named in
+   the backlog's own form (see *Repo orientation*, step 6): a ticket
+   title as the tracker's guide would write it, a board card, or a
+   commit scope. `F-<slug>` only when the roadmap uses F-IDs. Format:
+   `<name> — one-line scope`. Each child is also a row of *Outcomes*,
+   under the same name. Empty is valid; **do not pad**. If the
+   verdict is ✂️, this section *is* the verdict.
 
 10. **Open questions / probes** — 2 to 5 questions that would change
     the choice if answered. Each tagged by domain: `#license`,
@@ -436,7 +471,8 @@ Add **only if they earn their space**. Default: skip.
 
 - **Radical Candor.** Name the weakness. Propose the fix in the same
   sentence. No diplomatic mush.
-- **Length budget.** Target 500–900 words. Hard cap 1200. If over,
+- **Length budget.** Target 500–900 words, the *Drafts* appendix
+  not counted. Hard cap 1200. If over,
   cut from Analogues, SCAMPER, then Perfection Game.
 - **Density floor.** Aim for one decision or finding per 80 words.
   Reports below that are padded; cut.
@@ -473,6 +509,24 @@ Add **only if they earn their space**. Default: skip.
   ```
 
   Never repeat these two fields in the body.
+- **Drafts appendix.** When *Outcomes* has rows that write outside
+  the repo, close the report with a `## Drafts` section: one draft per
+  such row (ticket title and body, comment, message), headed by the
+  follow-up's name. It sits outside the word budget. Nothing in it is
+  sent, posted or filed by the skill.
+
+### Run over several items: the summary
+
+When the user named two or more items, end the run with one summary
+in the conversation, not in a report:
+
+- one line per item: its verdict (emoji and word) and its report path;
+- one consolidated table of every *Outcomes* row across the reports,
+  grouped by Action (`create`, `close`, `comment`, `relabel`,
+  `message`, `question`, `no ticket`; `keep` rows left out), with the
+  report each row comes from;
+- the items skipped by the shape check and the false status claims
+  found, if any.
 
 ## Hard rules
 
@@ -524,7 +578,13 @@ Add **only if they earn their space**. Default: skip.
 - [ ] ADR core complete: Problem / State / Options / Choice / Consequences.
 - [ ] `output_type` set in the frontmatter (decision-only or
       decision+spec).
-- [ ] 0–5 spawned children, no padding.
+- [ ] *Outcomes* table right under the verdict: every follow-up has
+      an Action from the list, a Where and an Owner (❓ when unread);
+      no edit proposed on someone else's ticket.
+- [ ] 0–5 spawned children, no padding, named in the backlog's form
+      (`F-<slug>` only on an F-ID roadmap).
+- [ ] *Drafts* appendix holds one draft per outside write; nothing
+      sent.
 - [ ] 2–5 open questions, each tagged by domain, each
       decision-changing.
 - [ ] Techniques used **and** rejected named (2–4 used).

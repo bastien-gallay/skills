@@ -47,8 +47,9 @@ A report passes when it satisfies all of:
    Choice / Consequences with 🔁 revisit-trigger.
 9. **Frontmatter carries `output_type` and `promote_worthy`**, and the
    body does not repeat them.
-10. **Spawned children: 0 to 5, no padding.** Same-feature
-   restatements fail.
+10. **Spawned children: 0 to 5, no padding, named in the backlog's
+    form.** `F-<slug>` on a repo without an F-ID roadmap fails.
+    Same-feature restatements fail.
 11. **Open questions: 2 to 5, each domain-tagged**, each
     decision-changing.
 12. **Length 500–900 words** (1200 hard cap). Reports below 400
@@ -66,6 +67,13 @@ A report passes when it satisfies all of:
     the repo or the tracker, with source and date. A false claim is
     flagged where it sits. A verdict that rests on an unchecked claim
     fails, even if the claim turns out true.
+17. **Outcomes under the verdict.** The table sits right after the
+    verdict paragraph, every row has an Action from the closed list,
+    a Where and an Owner (❓ allowed, marked unverified). An edit
+    proposed on a ticket whose owner is someone else fails: it must
+    be a `message`. Every outside write has a draft in the *Drafts*
+    appendix. Regression case: a ✂️ split report whose Outcomes says
+    only "split the ticket" fails; each piece needs its own Action.
 
 ## Aggregate corpus criteria
 

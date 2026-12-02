@@ -80,7 +80,7 @@ npx skills add bastien-gallay/skills --skill feature-torture
 
 1. `.feature-torture.md` at project root.
 2. `.personal/feature-torture/config.md` (gitignored variant).
-3. Inferred values from `AGENTS.md` / `CLAUDE.md` / `README.md`.
+3. Inferred values from `AGENTS.md` / `CLAUDE.md` / `README.md`. The run then writes `.feature-torture.md` with what it inferred.
 
 The config supplies six placeholders: `PROJECT_NAME`, `ROADMAP_PATH`, `PICK_SCRIPT` (optional), `ARCH_DOCS_PATH`, `REPORTS_DIR`, and `UNSTARTED_RULE`. The `examples/` directory ships five real configs covering five different roadmap shapes:
 
@@ -94,15 +94,15 @@ The config supplies six placeholders: `PROJECT_NAME`, `ROADMAP_PATH`, `PICK_SCRI
 
 A typical report has 11 required sections, ~500–900 words, ≥ 1 finding per 80 words. The shape is:
 
-1. Roman thumb verdict (one of the 6 labels)
+1. Roman thumb verdict (one of the 6 labels, emoji and word), with the Outcomes table under it (`Follow-up | Action | Where | Owner`)
 2. TL;DR (≤ 3 sentences)
 3. Make me dream (≤ 80 words; skip if 👎)
 4. Job to be done
 5. Adjacency map (3 named neighbours)
 6. Roadmap-placement challenge (with quantitative comparison)
 7. ADR core (Problem / Current state / Options / Choice / Consequences)
-8. Output type (decision-only or decision+spec)
-9. Spawned children (0 to 5)
+8. Output type (decision-only or decision+spec), recorded in the frontmatter
+9. Spawned children (0 to 5, named the way the project's backlog names things)
 10. Open questions (2 to 5, domain-tagged)
 11. Techniques used (2–4 used + the rest rejected)
 
