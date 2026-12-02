@@ -7,7 +7,8 @@ description: >
   ⏸ park · ✂️ split · 👎 kill · 🤷 defer-decision). Use when the user wants
   to take a feature from "headline on the roadmap" to "ready to scope or
   ready to kill" without doing a sprint plan. Reads project config from
-  `.feature-torture.md` at project root or `.personal/feature-torture/config.md`.
+  `.feature-torture.md` at project root or `.personal/feature-torture/config.md`;
+  writes `.feature-torture.md` if absent.
 ---
 
 # Feature-torture prompt — v3 (draft)
@@ -58,6 +59,18 @@ The config file is markdown — same shape as `.impeccable.md` —
 containing a Paths table, a Project frame, and Roadmap conventions.
 Quote the file you used and the values you resolved at the top of
 your scratchpad before starting work.
+
+**If no config file exists, write one on this run.** Do not stop:
+infer the values from step 3, say plainly at the top of the report
+that the run was unconfigured, and write `.feature-torture.md` at the
+project root with the values you resolved — the Paths table, the
+`{{UNSTARTED_RULE}}`, the roadmap shape, and the tracker conventions
+you found (where follow-ups land, how tickets are titled, what the
+team does without a ticket). Mark each inferred value `(inferred)` so
+the user knows what to check. Name the file in the report's last
+line. Later runs read it, and the user corrects a value once instead
+of on every report. In a run over several items, write it before the
+first item, so every item reads the same values.
 
 ## Mission
 
@@ -459,6 +472,8 @@ Add **only if they earn their space**. Default: skip.
       the two nearest-neighbour labels recorded in *Choice* (or the
       verdict was demoted/promoted and re-written). If a non-👍
       verdict promoted to 👍, spec stub added and `output_type` updated.
+- [ ] Config read, or `.feature-torture.md` written this run and
+      named in the report.
 - [ ] Start-state check completed (commits, branches, PRs, identifier
       grep) and noted in scratchpad.
 - [ ] TL;DR ≤ 3 sentences and lands the verdict.

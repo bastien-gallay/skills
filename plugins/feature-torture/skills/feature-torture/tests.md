@@ -54,8 +54,9 @@ A report passes when it satisfies all of:
 12. **Length 500–900 words** (1200 hard cap). Reports below 400
     words usually skipped a section; reports over 1200 padded.
 13. **Density ≥ 1 finding per 80 words.** Below that = padded.
-14. **Config file quoted in scratchpad** (or the absence
-    explicitly noted with the inferred values).
+14. **Config file quoted in scratchpad.** When none existed, the
+    report says the run was unconfigured and names the
+    `.feature-torture.md` the run wrote, inferred values marked.
 15. **Start-state verified.** The report names the check that
     confirmed the feature wasn't already in flight (recent commits,
     open branch, closed PR). A report on a feature that turns out to
