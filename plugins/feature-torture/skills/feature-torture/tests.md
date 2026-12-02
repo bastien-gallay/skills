@@ -182,6 +182,22 @@ and the decisions left out:
 A run over several items that stops on a pick question is a
 regression; so is a single-item run that skips the question.
 
+### Batch runs
+
+A request naming two or more items passes when:
+
+- the batch is announced in one line before any agent starts, and the
+  config exists (read or written) before the first agent;
+- each agent's brief carries the item, the config, the report path and
+  only the titles of the other items;
+- no agent stops on a question;
+- the summary carries one verdict line per item, the consolidated
+  *Outcomes* table grouped by action, and the cross-item findings
+  (merged follow-ups, contradictions, ordering) or "none".
+
+A batch whose agents read each other's sources, or whose summary
+lists two rows for one shared ticket, fails.
+
 ### Cross-corpus drift
 
 When a prompt edit lands, run one new dogfood in *each* corpus before

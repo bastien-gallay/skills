@@ -587,6 +587,43 @@ prose to about 60 words.
   follow-up's name. It sits outside the word budget. Nothing in it is
   sent, posted or filed by the skill.
 
+## Run over several items (batch mode)
+
+A run over several items in one session fills its context and blocks
+the user for the whole series; one item's evidence also colours the
+next verdict. So when the user names **two or more items**, run them
+as a batch. A single item stays the default mode.
+
+1. **Announce it** in one line before launching: how many items, one
+   agent each. The user can answer "sequential" to run them one after
+   the other in this session instead.
+2. **Config first.** Read the project config, or write
+   `.feature-torture.md` if absent (see *Reading project config*),
+   before the first agent starts, so every agent reads the same
+   values.
+3. **One background agent per item**, all launched together. Each
+   agent's whole brief: the item, the config path, its report path,
+   and the **titles only** of the other items — enough to name a
+   cross-reference, not enough for their evidence to colour its
+   verdict. The agent runs this skill on its one item, takes the
+   shape-check defaults for a run over several items, and never stops
+   on a question. No model or effort is fixed here: agents inherit the
+   session's.
+4. **What an agent returns**: its verdict (emoji and word), its
+   *Outcomes* table, and one line `depends on / touches: <other item
+   titles>`. The report itself stays in its file.
+5. **Cross-item checks**, by this session once every agent is back:
+   - shared follow-ups — the same ticket or child in several reports,
+     merged into one row of the consolidated table;
+   - contradictions between verdicts — one item shipped on a premise
+     another kills; name both reports;
+   - ordering — an item whose verdict depends on another's, from the
+     `depends on` lines.
+6. **The summary** (below).
+
+A host without background agents runs the items one after the other
+in the session, and says so in the announcement.
+
 ### Run over several items: the summary
 
 When the user named two or more items, end the run with one summary
@@ -598,13 +635,16 @@ in the conversation, not in a report:
   `message`, `question`, `no ticket`; `keep` rows left out), with the
   report each row comes from;
 - the items skipped by the shape check and the false status claims
-  found, if any.
+  found, if any;
+- the cross-item findings: merged follow-ups, contradictions between
+  verdicts, ordering constraints.
 
 ## Hard rules
 
 - **Pick first, research second, write third.**
-- **One feature per session** (or one policy decision, on shape-check
-  path (b)). No "while we're at it" detours, no bundles.
+- **One feature per report** (or one policy decision, on shape-check
+  path (b)). No "while we're at it" detours, no bundles. Several
+  items named together run as a batch, one agent per item.
 - **No new top-level required sections.**
 - **If two equally credible sources contradict on a load-bearing
   fact, surface the contradiction in Open Questions** rather than
