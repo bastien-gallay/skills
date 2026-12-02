@@ -4,6 +4,14 @@
 
 ### Added
 
+- **Naming opens on collision gates.** A new adaptive technique,
+  *Collision Gates*, fixes the registries a name must clear (web,
+  GitHub, npm, PyPI, crates.io, Homebrew by default; trademarks and
+  domains on request), checks the seed names before any divergence and
+  the candidates again before PCI. The facilitator searches itself
+  when the host can, otherwise it hands over a checklist. A name that
+  hits a gate is struck out. It replaces the manual web search the
+  user ran after the session.
 - **Two trial techniques, from a review of BMAD's library:** *Job to
   Be Done* (INTAKE) and *TRIZ Contradiction* (REFLECT signal). The
   META block gains one `Trial —` line per technique tagged **trial**,
@@ -11,12 +19,30 @@
 
 ### Changed
 
+- **MoSCoW is optional in *Decision under constraints* when a leader
+  is clear.** When Impact / Effort leaves a single Quick Win, or one
+  item 2 points or more ahead of the next, the facilitator announces
+  that it skips MoSCoW and goes to Action Items; the user can keep it.
+  The 2026-12-02 retrospective found MoSCoW only restating the
+  decision in these sessions.
 - The facilitator glosses every technique name and acronym the first
   time it appears in a message, and restates the live options in one
   table after a break. Both came from a live replay where the user
   stumbled on "PCI" and "JTBD" and asked for a recap before committing.
 
 ### Fixed
+
+- **META labels no longer follow the session's language.** Phase 6
+  now fixes the heading and every bold label in English, colon inside
+  the bold, and lets only the values be translated. Two sessions had
+  written `Point de convergence :` and `Convergence point** :`, which
+  the retrospective grep could not see.
+- **Retrospective mode reads old and translated META lines, and says
+  which ones deviate.** The grep accepts both spellings and both colon
+  placements; every line that is not canonical (translated label,
+  misplaced colon, no technique in parentheses) and every session
+  without a convergence line is listed in a *Non-conforming META
+  lines* block, so a missing signal is not counted as a zero.
 
 - README and CLAUDE.md now give the right technique count, and list
   Pre-mortem and Atom Inventory among the adaptive techniques.

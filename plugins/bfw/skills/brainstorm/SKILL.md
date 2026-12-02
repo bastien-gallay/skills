@@ -105,9 +105,9 @@ Based on the consolidated input, classify into one of these shapes:
 | **Few ideas** | 3-7 ideas | 12 (default) | SCAMPER → Impact/Effort → Action Items |
 | **Many ideas** | 8+ ideas | 20 (25 if 15+) | Affinity Group → MoSCoW → Action Items |
 | **Binary choice / pre-formed options** | Exactly 2 ideas | 10–12 | PCI on each → Devil's Advocate (after PCI yields a leader) → Binary Comparison |
-| **Decision under constraints** | User mentioned constraints | 15 | Constraint Mapping → Impact/Effort → MoSCoW → Action Items |
+| **Decision under constraints** | User mentioned constraints | 15 | Constraint Mapping → Impact/Effort → MoSCoW (skipped on a clear leader) → Action Items |
 | **Schema / lock-in** | Topic mentions schema / frontmatter / manifest / lock-in *and* IDEAS lists 3+ atoms | 25–30 | Atom Inventory → Constraint Mapping → Impact/Effort → Pre-mortem (`day-1-blocker`) |
-| **Naming** | Topic mentions name / naming / rename / identifier / slug (or IDEAS is empty for blank-slate naming) | 15 | Free Association (extended) → Affinity Grouping → PCI on top 3 → Action Items |
+| **Naming** | Topic mentions name / naming / rename / identifier / slug (or IDEAS is empty for blank-slate naming) | 15 | Collision Gates → Free Association (extended) → Affinity Grouping → PCI on top 3 → Action Items |
 
 If the user passed an explicit `DURATION`, honour it. Otherwise apply
 the per-shape override above.
@@ -116,11 +116,18 @@ the per-shape override above.
 ("substitute synonyms," "combine prefixes") generates noise; the
 load-bearing moves are *extend* (Free Association beyond the seed),
 *cluster* (Affinity by metaphor / register), and *contrast* (PCI on
-the top 3 contenders). The recipe ends with a **manual** external-
-verification step: before commit, the user web-searches the chosen
-name for prior-art / trademark collisions. The skill does not run
-that probe itself today (see `F-collision-probe`, gated on
-`F-host-capability-matrix`). *Renaming* (existing name + reasons to
+the top 3 contenders).
+
+**Collision gates come first.** Before any divergence, the recipe
+fixes the registries a name must clear (**Collision Gates** in
+`techniques.md`): by default the web, GitHub and the package
+registries (npm, PyPI, crates.io, Homebrew); trademarks and domains
+only when the user asks for them. Seed names are checked at once, and
+every candidate again before PCI. The facilitator runs the checks
+itself when the host offers web search, otherwise it hands over the
+checklist and waits. A name that hits a gate is struck out, with the
+hit, not debated on taste. Past naming sessions re-diverged three
+times after a late collision. *Renaming* (existing name + reasons to
 change) routes to *Decision under constraints* with the current name
 as a hard constraint, not this shape.
 
@@ -157,9 +164,19 @@ Common smells to flag:
 - Using **I/E** to *publish* a roadmap (loses the Won't bucket and the
   necessity language stakeholders expect).
 - Running **both back-to-back** when there are <5 items: collapse to
-  one. The "Decision under constraints" recipe deliberately runs both
+  one. The "Decision under constraints" recipe runs both by default
   because the constraint-filtered set is small but still needs scope
   communication.
+
+**MoSCoW is optional after a clear leader.** In *Decision under
+constraints*, skip MoSCoW when Impact / Effort (or a decision matrix)
+already gives a clear leader: **a single item in the Quick Wins
+quadrant**, or **a lead of 2 points or more** over the next item.
+Announce the skip in one line ("I/E already picked X; skipping MoSCoW
+— say so if you want the Must/Won't buckets") and go to Action Items;
+the user can refuse and keep MoSCoW. Log the skip under *Techniques
+skipped* in META. In past sessions MoSCoW on a clear leader only
+restated the decision ("MoSCoW just formalised it").
 
 **Six Hats is opt-in only.** Do not include it in any default recipe.
 Reach for it only when the user explicitly requests stress-testing,
@@ -304,6 +321,15 @@ Append a meta-analysis section to the session document:
 Write one `Trial —` line per technique tagged **trial** in
 `techniques.md`, even when it was skipped, so the corpus shows how often
 its trigger fires.
+
+**The META labels stay in English, whatever the session's language.**
+The heading `## Session Meta-Analysis` and every bold label
+(`**Convergence point:**`, `**Trial — …:**`, …) are written exactly as
+above: same words, same case, the colon inside the bold, no space
+before it. Only the values after the label follow the session's
+language. Retrospective mode greps these labels; a translated label
+(`**Point de convergence :**`) or a moved colon
+(`**Convergence point** :`) drops the session out of the tally.
 
 ---
 
@@ -455,11 +481,28 @@ to review past sessions:
    - Common adaptations
    - Recurring user preferences
    - **Convergence-technique distribution by problem shape** (grep
-     `^- \*\*Convergence point:\*\*` across the corpus; tally the
-     technique parenthetical by shape)
-   - **Trial techniques** (grep `^- \*\*Trial`): per technique, how
+     the convergence line across the corpus; tally the technique
+     parenthetical by shape)
+   - **Trial techniques** (grep the `Trial` lines): per technique, how
      often it ran, was decisive, added noise. Decide keep / reshape /
      drop.
+
+   **Grep tolerantly, then report what deviated.** Older sessions and
+   sessions in another language wrote the labels differently. Match
+   both spellings and both colon placements:
+
+   ```sh
+   grep -rnE '^- \*\*([Cc]onvergence point|Point de convergence) ?(:\*\*|\*\* ?:)' <dir>
+   grep -rnE '^- \*\*(Trial|Essai) ?[—-]' <dir>
+   ```
+
+   Count every match, then list in a **Non-conforming META lines**
+   block each line that differs from the canonical label of Phase 6
+   (`- **Convergence point:** Step N (technique)`): translated label,
+   space before the colon, colon outside the bold, or no technique in
+   parentheses. One row per line: file, line as written, what is off.
+   A session with no convergence line at all is listed too, so a
+   missing signal is not read as a zero.
 4. Propose updates to default recipes or facilitator behavior.
 5. Save findings to memory for future sessions.
 
