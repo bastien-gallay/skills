@@ -105,7 +105,7 @@ Based on the consolidated input, classify into one of these shapes:
 | **Few ideas** | 3-7 ideas | 12 (default) | SCAMPER → Impact/Effort → Action Items |
 | **Many ideas** | 8+ ideas | 20 (25 if 15+) | Affinity Group → MoSCoW → Action Items |
 | **Binary choice / pre-formed options** | Exactly 2 ideas | 10–12 | PCI on each → Devil's Advocate (after PCI yields a leader) → Binary Comparison |
-| **Decision under constraints** | User mentioned constraints | 15 | Constraint Mapping → Impact/Effort → MoSCoW → Action Items |
+| **Decision under constraints** | User mentioned constraints | 15 | Constraint Mapping → Impact/Effort → MoSCoW (skipped on a clear leader) → Action Items |
 | **Schema / lock-in** | Topic mentions schema / frontmatter / manifest / lock-in *and* IDEAS lists 3+ atoms | 25–30 | Atom Inventory → Constraint Mapping → Impact/Effort → Pre-mortem (`day-1-blocker`) |
 | **Naming** | Topic mentions name / naming / rename / identifier / slug (or IDEAS is empty for blank-slate naming) | 15 | Free Association (extended) → Affinity Grouping → PCI on top 3 → Action Items |
 
@@ -157,9 +157,19 @@ Common smells to flag:
 - Using **I/E** to *publish* a roadmap (loses the Won't bucket and the
   necessity language stakeholders expect).
 - Running **both back-to-back** when there are <5 items: collapse to
-  one. The "Decision under constraints" recipe deliberately runs both
+  one. The "Decision under constraints" recipe runs both by default
   because the constraint-filtered set is small but still needs scope
   communication.
+
+**MoSCoW is optional after a clear leader.** In *Decision under
+constraints*, skip MoSCoW when Impact / Effort (or a decision matrix)
+already gives a clear leader: **a single item in the Quick Wins
+quadrant**, or **a lead of 2 points or more** over the next item.
+Announce the skip in one line ("I/E already picked X; skipping MoSCoW
+— say so if you want the Must/Won't buckets") and go to Action Items;
+the user can refuse and keep MoSCoW. Log the skip under *Techniques
+skipped* in META. In past sessions MoSCoW on a clear leader only
+restated the decision ("MoSCoW just formalised it").
 
 **Six Hats is opt-in only.** Do not include it in any default recipe.
 Reach for it only when the user explicitly requests stress-testing,

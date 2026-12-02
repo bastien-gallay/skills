@@ -145,7 +145,7 @@ directory (default: `brainstorm/YYYYMMDD-<slug>.md`).
 | **Many ideas** | 8+ ideas | Affinity Group → MoSCoW → Action Items |
 | **Large backlog** | 15+ ideas | Affinity → Dot Vote (cluster) → Impact/Effort (filtered) → MoSCoW |
 | **Binary choice** | Exactly 2 ideas | PCI → Devil's Advocate → Binary Comparison |
-| **Decision under constraints** | Constraints mentioned | Constraint Mapping → Impact/Effort → MoSCoW → Action Items |
+| **Decision under constraints** | Constraints mentioned | Constraint Mapping → Impact/Effort → MoSCoW (skipped on a clear leader) → Action Items |
 | **Schema / lock-in** | Schema, manifest or lock-in topic with 3+ atoms | Atom Inventory → Constraint Mapping → Impact/Effort → Pre-mortem |
 | **Naming** | Name, rename, identifier or slug topic | Free Association (extended) → Affinity Grouping → PCI on top 3 → Action Items |
 

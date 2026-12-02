@@ -11,6 +11,12 @@
 
 ### Changed
 
+- **MoSCoW is optional in *Decision under constraints* when a leader
+  is clear.** When Impact / Effort leaves a single Quick Win, or one
+  item 2 points or more ahead of the next, the facilitator announces
+  that it skips MoSCoW and goes to Action Items; the user can keep it.
+  The 2026-12-02 retrospective found MoSCoW only restating the
+  decision in these sessions.
 - The facilitator glosses every technique name and acronym the first
   time it appears in a message, and restates the live options in one
   table after a break. Both came from a live replay where the user
