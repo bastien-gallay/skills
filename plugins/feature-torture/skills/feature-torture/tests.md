@@ -28,7 +28,8 @@ apply to the *full* profile only; *decision* needs Options ≥ 2 and
 Choice from 8; *triage* skips 8 and the spec stub. Every other
 criterion applies to every profile.
 
-Criterion 0: **the first line names the profile**, and the verdict,
+Criterion 0: **the first body line names the profile** (the line
+right under the frontmatter and the title), and the verdict,
 *Outcomes*, cross-label refutations and sources are printed whatever
 the profile. A *triage* report that drops the refutations fails.
 

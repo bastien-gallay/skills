@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **The profile line has one place.** It is the first line of the body, right under the frontmatter and the title; the skill said "first line under the title" while the frontmatter opens the file, and the tests said "the first line".
+
 ## v0.3.0 — 2026-12-02
 
 ### Changed

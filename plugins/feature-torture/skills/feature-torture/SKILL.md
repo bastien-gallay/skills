@@ -362,8 +362,9 @@ what the report prints shrinks.
 - **Choose without asking.** Infer the profile from the request ("for
   the board" → triage, "write the ADR" → full); otherwise take
   `Section profile:` from the config; otherwise *decision*.
-- **Say which.** The report's first line under the title names the
-  profile, so a reader knows what was left out on purpose.
+- **Say which.** The first line of the body, right under the
+  frontmatter and the title, names the profile, so a reader knows
+  what was left out on purpose.
 - **Always printed, whatever the profile:** the verdict with its
   *Outcomes*, the cross-label refutations (in *Choice*, or as two
   `✗ <label>` lines under the verdict in *triage*), and the sources
