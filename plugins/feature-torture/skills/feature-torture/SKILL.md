@@ -211,6 +211,18 @@ If any of those show **shipped or in-flight work**, the row is stale.
 Stop, log a one-liner suggesting the roadmap status flip, and pick
 again.
 
+**The report names the check.** Right under the profile line, one
+line says what was run and what it showed:
+`Start state: <checks run> — <result>`, for example:
+
+```text
+Start state: git log, branches, PR search, grep LargeNumberId — nothing since 2026-05-13
+```
+
+A check that could not run (no `gh`, no
+network) is named with ⚠️, not dropped. When an earlier pick was
+rejected as shipped, the line says so too.
+
 ### Verify the status claims the inputs make
 
 The start-state check covers the feature. The documents you read
@@ -310,7 +322,7 @@ ones that match your reader.
 | **ADR** (Problem → Options → Choice → Consequences)                    | Closing               | All           | Always. Spine of the report.                                                                                                                 |
 | **Job-to-be-done unpack**                                              | Intake, Stress-test   | All           | Framing feels off. Drill: who, when, instead-of-what.                                                                                        |
 | **Five Whys**                                                          | Intake, Stress-test   | All           | The stated need hides the real one.                                                                                                          |
-| **Adjacency map**                                                      | Intake                | All           | Always. Required output (see below).                                                                                                         |
+| **Adjacency map**                                                      | Intake                | All           | Always run at intake. Printed in *full*; feeds the verdict in the others.                                                                     |
 | **Analogues / Antilogues**                                             | Diverge               | Eng + PM      | Shape exists in other tools. ≤ 5 rows or family blocks.                                                                                      |
 | **SCAMPER**                                                            | Diverge               | Eng           | Surface a near-neighbour shape that might beat the proposal. **Report only the moves that produced a finding** — drop empty cells.           |
 | **Crazy-8s sketch**                                                    | Diverge               | PM + design   | Eight one-line shapes in 8 minutes. Pure ideation.                                                                                           |
@@ -362,10 +374,11 @@ what the report prints shrinks.
 - **Choose without asking.** Infer the profile from the request ("for
   the board" → triage, "write the ADR" → full); otherwise take
   `Section profile:` from the config; otherwise *decision*.
-- **Say which.** The report's first line under the title names the
-  profile, so a reader knows what was left out on purpose.
-- **Always printed, whatever the profile:** the verdict with its
-  *Outcomes*, the cross-label refutations (in *Choice*, or as two
+- **Say which.** The first line of the body, right under the
+  frontmatter and the title, names the profile, so a reader knows
+  what was left out on purpose.
+- **Always printed, whatever the profile:** the start-state line,
+  the verdict with its *Outcomes*, the cross-label refutations (in *Choice*, or as two
   `✗ <label>` lines under the verdict in *triage*), and the sources
   of every claim.
 
@@ -434,7 +447,9 @@ stays.
 4. **Job to be done** — user / trigger / outcome / constraint, one
    line each.
 
-5. **Adjacency map** — three named neighbours with one line each:
+5. **Adjacency map** — printed in the *full* profile; in the others
+   the probe still runs at intake and what it finds feeds the verdict.
+   Three named neighbours with one line each:
    - **Scope-adjacent**: same code path or doc page (which file?).
    - **Priority-adjacent**: competing for the same cycle (which row?).
    - **Dependency-adjacent**: enabler or enabled (which ID?).
@@ -534,8 +549,11 @@ change; only their form does. A project that wants paragraphs sets
 | options × constraints | matrix with ✓ / ✗, the chosen option marked ⭐ |
 
 Every visual has a `Source:` line under it. Every Mermaid block must
-compile (`mmdc`, when it is installed). Between two visuals, keep the
-prose to about 60 words.
+compile: run `mmdc` on it when it is installed. When `mmdc` is missing
+or cannot run (no browser for its renderer, say), write one line under
+the block, `Mermaid not compiled: <reason>`, instead of letting the
+block pass as checked. Between two visuals, keep the prose to about
+60 words.
 
 ## Style rules
 
@@ -722,7 +740,8 @@ in the conversation, not in a report:
 - [ ] Every status claim the verdict leans on (✅ / done / fixed in an
       input document) verified, with source and date, or flagged ⚠️.
 - [ ] Start-state check completed (commits, branches, PRs, identifier
-      grep) and noted in scratchpad.
+      grep) and named in the report's `Start state:` line, a check
+      that could not run marked ⚠️.
 - [ ] TL;DR lands the verdict (a table in show-me, ≤ 3 sentences in
       prose).
 - [ ] *full* profile: "Make me dream" present (skip allowed only
@@ -751,7 +770,8 @@ in the conversation, not in a report:
       and drafts not counted.
 - [ ] Show-me style (unless the config says prose): a visual within
       the first screen, a `Source:` line under every visual, prose
-      between two visuals ≤ ~60 words, every Mermaid block compiles.
+      between two visuals ≤ ~60 words, every Mermaid block compiles
+      or carries a `Mermaid not compiled: <reason>` line.
 - [ ] One decision or finding per ~80 words.
 - [ ] Filename is `<F-id>.md`, no date.
 - [ ] Frontmatter carries `promote_worthy` and `output_type`; the

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **The profile line has one place.** It is the first line of the body, right under the frontmatter and the title; the skill said "first line under the title" while the frontmatter opens the file, and the tests said "the first line".
+
+- **The report names its start-state check.** A `Start state:` line under the profile line says which checks ran (commits, branches, PRs, identifier grep) and what they showed, a check that could not run marked ⚠️. The skill used to keep it in the scratchpad, so both dogfood reports failed the test that asks the report to name it.
+
+- **A Mermaid block that could not be compiled says so.** When `mmdc` is missing or cannot run (no browser for its renderer), the report writes `Mermaid not compiled: <reason>` under the block instead of passing it as checked. The dogfood hit an `mmdc` installed without the browser it needs.
+
+- **The adjacency map is always probed, printed in *full* only.** The technique table said "Always. Required output" while the default *decision* profile does not print it. The probe still runs at intake in every profile and feeds the verdict; the map itself is printed in *full*.
+
 ## v0.3.0 — 2026-12-02
 
 ### Changed

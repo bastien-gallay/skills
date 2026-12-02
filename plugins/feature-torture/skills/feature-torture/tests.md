@@ -28,7 +28,8 @@ apply to the *full* profile only; *decision* needs Options ≥ 2 and
 Choice from 8; *triage* skips 8 and the spec stub. Every other
 criterion applies to every profile.
 
-Criterion 0: **the first line names the profile**, and the verdict,
+Criterion 0: **the first body line names the profile** (the line
+right under the frontmatter and the title), and the verdict,
 *Outcomes*, cross-label refutations and sources are printed whatever
 the profile. A *triage* report that drops the refutations fails.
 
@@ -67,7 +68,8 @@ the profile. A *triage* report that drops the refutations fails.
 14. **Config file quoted in scratchpad.** When none existed, the
     report says the run was unconfigured and names the
     `.feature-torture.md` the run wrote, inferred values marked.
-15. **Start-state verified.** The report names the check that
+15. **Start-state verified.** The report's `Start state:` line, under
+    the profile line, names the check that
     confirmed the feature wasn't already in flight (recent commits,
     open branch, closed PR). A report on a feature that turns out to
     be shipped fails regardless of other quality.
@@ -86,7 +88,9 @@ the profile. A *triage* report that drops the refutations fails.
 18. **Show-me form** (unless the config says prose). A visual sits
     within the first screen, under the verdict line; every visual has
     a `Source:` line; prose between two visuals stays under ~60
-    words; every Mermaid block compiles with `mmdc`. Fact survival is
+    words; every Mermaid block compiles with `mmdc`, or carries a
+    `Mermaid not compiled: <reason>` line when `mmdc` is missing or
+    cannot run. Fact survival is
     100 % against a prose version of the same report (the `shape`
     gate): the form moves facts, it never drops one.
 
